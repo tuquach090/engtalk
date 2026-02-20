@@ -1,0 +1,21 @@
+/* Ghi đè style mặc định của Toastify */
+.toastify {
+    background: transparent !important;
+    /* Để Tailwind xử lý background */
+    box-shadow: none !important;
+    /* Để Tailwind xử lý shadow */
+    padding: 0 !important;
+    /* Xóa padding mặc định để layout flex hoạt động */
+    max-width: 400px !important;
+}
+
+/* Chỉnh nút Close mặc định (nếu dùng) cho đẹp hơn */
+.toastify .toast-close {
+    opacity: 0.4;
+    padding: 0 10px;
+    line-height: 1;
+}
+
+.toastify .toast-close:hover {
+    opacity: 1;
+}

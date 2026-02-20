@@ -1,0 +1,45 @@
+#editor-container {
+    height: 500px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+}
+
+.ql-toolbar.ql-snow {
+    border-radius: 0.75rem 0.75rem 0 0;
+    border-color: #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.ql-container.ql-snow {
+    border-radius: 0 0 0.75rem 0.75rem;
+    border-color: #e5e7eb;
+}
+
+/* Google Preview Styles */
+.google-preview {
+    font-family: arial, sans-serif;
+}
+
+.google-title {
+    color: #1a0dab;
+    font-size: 18px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.google-title:hover {
+    text-decoration: underline;
+}
+
+.google-url {
+    color: #006621;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.google-desc {
+    color: #545454;
+    font-size: 13px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
