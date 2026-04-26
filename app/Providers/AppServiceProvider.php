@@ -3,6 +3,14 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use App\Models\User;
+use App\Models\Admin;
+use App\Models\Teacher;
+use App\Models\Booking;
+use App\Models\Order;
+use App\Observers\BookingObserver;
+use App\Observers\OrderObserver;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Routing\Route;
@@ -23,12 +31,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
         if (request()->is('admin/*')) {
             Paginator::defaultView('vendor.pagination.admin');
         } else {
             Paginator::defaultView('vendor.pagination.client');
         }
-
 
 
         Gate::before(function ($user, $ability) {
@@ -56,5 +64,11 @@ class AppServiceProvider extends ServiceProvider
             ];
             $this->group($attributes, $routes);
         });
+
+        // Đăng ký Listener cho sự kiện Verified (Sau khi HV click xác thực email)
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Auth\Events\Verified::class,
+            \App\Listeners\SendWelcomeNotification::class
+        );
     }
 }

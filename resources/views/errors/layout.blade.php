@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{-- Favicon --}}
-    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
 
     <title>@yield('title')</title>
     {{-- Import Tailwind CSS (Nếu project bạn có rồi thì bỏ dòng này) --}}

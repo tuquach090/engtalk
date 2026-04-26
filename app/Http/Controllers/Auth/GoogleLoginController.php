@@ -25,7 +25,7 @@ class GoogleLoginController extends Controller
         $googleUser = $driver->stateless()->user();
 
         $user = User::where('google_id', $googleUser->id)->first();
-        $msg = "Chào mừng bạn đến với Engtalk";
+        $msg = "Chào mừng bạn đến với One2Eng";
         if ($user) {
             $msg = "Chào mừng {$user->name} quay lại!";
         } else {
@@ -85,7 +85,7 @@ class GoogleLoginController extends Controller
 
             Admin::assignStudentToBestManager($user);
 
-            $msg = "Chào mừng {$user->name} đã tham gia vào Engtalk!";
+            $msg = "Chào mừng {$user->name} đã tham gia vào One2Eng!";
         }
 
 

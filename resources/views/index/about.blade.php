@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Về EngTalk - Hành trình kết nối tri thức')
+@section('title', 'Về One2Eng - Hành trình kết nối tri thức')
 
 @section('content')
     <main>
@@ -29,7 +29,7 @@
                         <h2 class="text-3xl md:text-5xl font-black text-gray-900 mb-6 leading-tight">Thay đổi tư duy <br>học
                             tiếng Anh</h2>
                         <p class="text-gray-600 leading-relaxed mb-6 text-lg">
-                            EngTalk ra đời không chỉ để dạy tiếng Anh, mà để thay đổi cách người Việt tiếp cận ngôn ngữ này.
+                            One2Eng ra đời không chỉ để dạy tiếng Anh, mà để thay đổi cách người Việt tiếp cận ngôn ngữ này.
                             Chúng tôi tin rằng tiếng Anh không phải là môn học để trả bài, mà là công cụ để mở ra cánh cửa
                             thế giới.
                         </p>
@@ -77,7 +77,7 @@
             <div class="max-w-7xl mx-auto px-4">
                 <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
                     <h2 class="text-3xl font-black text-gray-900 mb-4">Phương Pháp Đào Tạo 3C</h2>
-                    <p class="text-gray-600">Công thức độc quyền giúp học viên EngTalk tiến bộ thần tốc chỉ sau 3 tháng.</p>
+                    <p class="text-gray-600">Công thức độc quyền giúp học viên One2Eng tiến bộ thần tốc chỉ sau 3 tháng.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -224,7 +224,7 @@
                         <h3 class="text-xl font-bold text-gray-900">David Lee</h3>
                         <p class="text-blue-600 font-bold text-sm uppercase mb-3">Cố vấn Công nghệ</p>
                         <p class="text-gray-500 text-sm px-4">Kỹ sư AI tại Silicon Valley. Người đứng sau nền tảng phân
-                            tích giọng nói độc quyền của EngTalk.</p>
+                            tích giọng nói độc quyền của One2Eng.</p>
                         <div
                             class="flex justify-center gap-3 mt-4 opacity-0 group-hover:opacity-100 transition duration-300">
                             <a href="#" class="text-gray-400 hover:text-blue-600"><i
@@ -250,7 +250,7 @@
                         <div
                             class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
                             <div class="font-bold text-blue-600 mb-1">2020</div>
-                            <h4 class="font-bold text-gray-900">Thành lập EngTalk</h4>
+                            <h4 class="font-bold text-gray-900">Thành lập One2Eng</h4>
                             <p class="text-gray-500 text-sm mt-2">Bắt đầu với niềm đam mê giáo dục và 5 giáo viên đầu tiên.
                             </p>
                         </div>
@@ -307,7 +307,7 @@
             <div class="max-w-5xl mx-auto px-4 text-center">
                 <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Bạn đã sẵn sàng thay đổi tương lai?</h2>
                 <p class="text-gray-500 text-lg mb-10 max-w-2xl mx-auto">Đừng để tiếng Anh là rào cản ngăn bạn đến với
-                    những cơ hội tốt hơn. Hãy để EngTalk đồng hành cùng bạn.</p>
+                    những cơ hội tốt hơn. Hãy để One2Eng đồng hành cùng bạn.</p>
                 <div class="flex flex-col sm:flex-row justify-center gap-4">
                     <button @click="showLogin = false; showRegister = true"
                         class="px-10 py-4 bg-blue-600 text-white rounded-full font-bold shadow-xl hover:bg-blue-700 hover:-translate-y-1 transition transform flex items-center justify-center gap-2">

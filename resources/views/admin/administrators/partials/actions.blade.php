@@ -12,7 +12,7 @@
     @endphp
 
     {{-- CASE 1: NẾU LÀ SUPERADMIN --}}
-    {{-- Logic của bạn đang chặn thao tác trên SuperAdmin, hiển thị icon Lock --}}
+    {{-- Logic bảo vệ quyền tài khoản SuperAdmin, hiển thị icon khóa --}}
     @if ($admin->hasRole('SUPERADMIN'))
         <button type="button"
             class="w-8 h-8 rounded-lg flex items-center justify-center bg-gray-100 text-gray-400 cursor-not-allowed"

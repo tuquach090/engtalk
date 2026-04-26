@@ -154,7 +154,7 @@
                                         <span
                                             class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-green-50 text-green-700 border border-green-100 hover:bg-green-100 transition cursor-default">
                                             {{ $perm->name }}
-                                            {{-- Nếu bạn muốn hiện description khi hover thì thêm title --}}
+                                            {{-- Gắn thuộc tính title tại đây để bổ sung mô tả thao tác --}}
                                             {{-- title="{{ $perm->desc }}" --}}
                                         </span>
                                     @endforeach

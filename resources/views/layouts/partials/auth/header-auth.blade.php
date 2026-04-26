@@ -75,7 +75,26 @@
                             </span>
                             Đặt lịch học
                         </a>
+                    @else
+                        <a href="{{ route('teacher.calendar') }}"
+                            class="flex items-center gap-3 px-3 py-2.5 text-gray-700 font-bold text-sm rounded-xl hover:bg-gray-50 hover:text-blue-600 transition group">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-calendar-plus"></i>
+                            </span>
+                            Mở lịch dạy
+                        </a>
                     @endif
+                    {{-- 3. Chat --}}
+                    <a href="{{ Auth::guard('teacher')->check() ? route('teacher.chat') : route('student.chat') }}"
+                        target="_blank"
+                        class="flex items-center gap-3 px-3 py-2.5 text-gray-700 font-bold text-sm rounded-xl hover:bg-gray-50 hover:text-blue-600 transition group">
+                        <span
+                            class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-comments"></i>
+                        </span>
+                        Tin nhắn
+                    </a>
 
                     {{-- 3. Profile Setting --}}
                     <a href="{{ Auth::guard('teacher')->check() ? route('teacher.profile') : route('student.profile.edit') }}"

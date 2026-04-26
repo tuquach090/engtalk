@@ -2,25 +2,33 @@
 
 use Spatie\Honeypot\ProtectAgainstSpam;
 use App\Http\Controllers\Auth\GoogleLoginController;
+use App\Http\Controllers\NotificationController;
 
 use App\Http\Controllers\Admin\AdministratorController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\IndexController as AdminIndexController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
-use App\Http\Controllers\Admin\CalendarController;
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\OrderController as AdminOrerController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\LeadController;
+use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
 use App\Http\Controllers\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Admin\TeacherController as AdminTeacherController;
+use App\Http\Controllers\Admin\TeacherCalendarController as AdminTeacherCalendarController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\VoucherController;
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Admin\EnrollmentController;
+
+
 use App\Http\Controllers\Client\BlogController;
+use App\Http\Controllers\Client\BookingController;
 use App\Http\Controllers\Client\CourseController;
 use App\Http\Controllers\Client\PageController;
 use App\Http\Controllers\Client\TeacherController;
@@ -31,10 +39,13 @@ use App\Http\Controllers\Student\CartController;
 use App\Http\Controllers\Student\IndexController as StudentController;
 
 use App\Http\Controllers\Teacher\IndexController as TeacherIndexController;
+use App\Http\Controllers\Teacher\CalendarController as TeacherCalendarController;
 
 
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\Student\OrderController;
+use App\Http\Controllers\VideoRoomController;
+use App\Livewire\Chat;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 
@@ -53,17 +64,42 @@ Route::get('auth/google/callback', [GoogleLoginController::class, 'handleGoogleC
 
 
 
+// Notification routes (chung cho Admin, Teacher, Student)
+Route::middleware(['auth:admin,teacher,web'])->prefix('notifications')->group(function () {
+    Route::post('/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::get('/read/{id}', [NotificationController::class, 'read'])->name('notifications.read');
+});
+
+
+
+
+
+// Booking (HV + GV dùng chung)
+Route::middleware(['auth:web,teacher', 'verified'])->group(function () {
+    Route::post('/booking/cancel', [BookingController::class, 'cancel'])->name('booking.cancel');
+    Route::get('/video-room/{meeting_link}', [VideoRoomController::class, 'show'])->name('video.room');
+});
+
+
 // Nhóm các Route yêu cầu Đăng nhập và Xác thực Email
 
 // 1. Nhóm Route cho TEACHER (Sử dụng guard teacher)
 Route::middleware(['auth:teacher', 'verified'])->prefix('teacher')->group(function () {
+    Route::get('/chat', Chat::class)->name('teacher.chat');
     Route::get('/', [TeacherIndexController::class, 'index'])->name('teacher.index');
-    Route::get('/calendar', [TeacherIndexController::class, 'calendar'])->name('teacher.calendar');
+    Route::get('/calendar', [TeacherCalendarController::class, 'index'])->name('teacher.calendar');
+    Route::post('/calendar/update', [TeacherCalendarController::class, 'update'])->name('teacher.calendar.update');
+    Route::post('/calendar/get-schedule', [TeacherCalendarController::class, 'getSchedule'])->name('teacher.calendar.get-schedule');
+    Route::get('/calendar/get-events', [TeacherCalendarController::class, 'getEvents'])->name('teacher.calendar.events');
 
     // Quản lý Profile cho Teacher
     Route::get('/profile', [TeacherIndexController::class, 'profile'])->name('teacher.profile');
     Route::put('/profile', [TeacherIndexController::class, 'update'])->name('teacher.profile.update');
     Route::delete('/profile', [TeacherIndexController::class, 'destroy'])->name('teacher.profile.destroy');
+
+
+    // Booking
+    Route::post('/booking/evaluate', [BookingController::class, 'evaluate'])->name('booking.evaluate');
 });
 
 // 2. Nhóm Route cho STUDENT (Sử dụng guard mặc định 'web')
@@ -71,9 +107,8 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
 
     // --- NHÓM 1: QUẢN LÝ HỌC TẬP (Dashboard) ---
     Route::prefix('student')->group(function () {
+        Route::get('/chat', Chat::class)->name('student.chat');
         Route::get('/', [StudentController::class, 'index'])->name('student.index');
-        Route::get('/booking', [IndexController::class, 'booking'])->name('booking');
-
         // Profile
         Route::controller(StudentController::class)->prefix('profile')->group(function () {
             Route::get('/', 'edit')->name('student.profile.edit');
@@ -81,6 +116,10 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
             Route::delete('/', 'destroy')->name('student.profile.destroy');
         });
     });
+
+    Route::get('/booking', [BookingController::class, 'index'])->name('booking');
+    Route::post('/booking/store', [BookingController::class, 'store'])->name('booking.store');
+    Route::post('/booking/review', [BookingController::class, 'review'])->name('booking.review');
 
     // --- NHÓM 2: MUA SẮM & THANH TOÁN (E-commerce) ---
     Route::prefix('shop')->group(function () {
@@ -106,8 +145,13 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
 // 3. Nhóm Route cho ADMIN (Sử dụng guard admin)
 Route::middleware(['auth:admin', 'verified', 'auto_permission'])->prefix('admin')->group(function () {
 
+    Route::get('/chat', Chat::class)->name('admin.chat');
     // Dashboard chính của Admin
     Route::get('/', [AdminIndexController::class, 'index'])->name('admin.index');
+
+    // Admin Profile
+    Route::get('/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'edit'])->name('admin.profile');
+    Route::put('/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'update'])->name('admin.profile.update');
 
     // Cài đặt chung cho Admin
     Route::get('/settings', [SettingController::class, 'index'])->name('admin.settings');
@@ -116,16 +160,25 @@ Route::middleware(['auth:admin', 'verified', 'auto_permission'])->prefix('admin'
     // Quản lý Media cho Admin
     Route::get('/media', [MediaController::class, 'index'])->name('admin.media');
 
-    // Quản lý Lịch dạy cho Admin
-    Route::get('/calendar', [CalendarController::class, 'index'])->name('admin.calendar');
+    // Quản lý Lịch dạy cho Admin (Đã gộp vào Booking)
+    // Quản lý Booking cho Admin
+    Route::get('/bookings', [AdminBookingController::class, 'index'])->name('admin.bookings');
+    Route::get('/bookings/events', [AdminBookingController::class, 'getEvents'])->name('admin.bookings.events');
+    Route::patch('/bookings/{booking}/change-status', [AdminBookingController::class, 'changeStatus'])->name('admin.bookings.changeStatus');
 
+    // Quản lý Gói học (Enrollment) cho Admin
+    Route::patch('/enrollments/{enrollment}', [EnrollmentController::class, 'update'])->name('admin.enrollments.update');
 
     // Quản lý Order cho Admin
-    Route::get('/orders', [AdminOrerController::class, 'index'])->name('admin.orders');
-    Route::get('/orders/{order}', [AdminOrerController::class, 'detail'])->name('admin.orders.detail');
-    Route::put('/orders/{order}/update', [AdminOrerController::class, 'update'])->name('admin.orders.update');
-    Route::get('/orders/{order}/download', [AdminOrerController::class, 'download'])->name('admin.orders.download');
-    Route::post('/orders/{order}/resend', [AdminOrerController::class, 'resendEmail'])->name('admin.orders.resend');
+    Route::get('/orders', [AdminOrderController::class, 'index'])->name('admin.orders');
+    Route::get('/orders/{order}', [AdminOrderController::class, 'detail'])->name('admin.orders.detail');
+    Route::put('/orders/{order}/update', [AdminOrderController::class, 'update'])->name('admin.orders.update');
+    Route::get('/orders/{order}/download', [AdminOrderController::class, 'download'])->name('admin.orders.download');
+    Route::post('/orders/{order}/resend', [AdminOrderController::class, 'resendEmail'])->name('admin.orders.resend');
+
+    // Quản lý Payment log cho admin
+    Route::get('/payment-logs', [AdminPaymentController::class, 'index'])->name('admin.payments');
+    Route::get('/payment-logs/{payment}', [AdminPaymentController::class, 'detail'])->name('admin.payments.detail');
 
     // Quản lý Transactions cho Admin
     Route::get('/transactions', [TransactionController::class, 'index'])->name('admin.transactions');
@@ -142,6 +195,7 @@ Route::middleware(['auth:admin', 'verified', 'auto_permission'])->prefix('admin'
 
     // Quản lý Học viên
     Route::get('/students', [AdminStudentController::class, 'index'])->name('admin.students');
+    Route::get('/students/{student}/detail', [AdminStudentController::class, 'detail'])->name('admin.students.detail');
     Route::get('/students/{student}/edit', [AdminStudentController::class, 'edit'])->name('admin.students.edit');
     Route::put('/students/{student}', [AdminStudentController::class, 'update'])->name('admin.students.update');
     Route::delete('/students/{student}', [AdminStudentController::class, 'destroy'])->name('admin.students.destroy');
@@ -165,6 +219,10 @@ Route::middleware(['auth:admin', 'verified', 'auto_permission'])->prefix('admin'
     Route::delete('/teachers/{teacher}', [AdminTeacherController::class, 'destroy'])->name('admin.teachers.destroy');
     Route::post('/teachers/{teacher}/restore', [AdminTeacherController::class, 'restore'])->name('admin.teachers.restore')->withTrashed();
     Route::delete('/teachers/{teacher}/force-delete', [AdminTeacherController::class, 'forceDelete'])->name('admin.teachers.force-delete')->withTrashed();
+    Route::get('/teachers/{teacher}/calendar', [AdminTeacherCalendarController::class, 'index'])->name('admin.teachers.calendar');
+    Route::get('/teachers/{teacher}/calendar/events', [AdminTeacherCalendarController::class, 'events'])->name('admin.teachers.calendar.events');
+    Route::post('/teachers/{teacher}/calendar/edit', [AdminTeacherCalendarController::class, 'edit'])->name('admin.teachers.calendar.edit');
+    Route::post('/teachers/{teacher}/calendar', [AdminTeacherCalendarController::class, 'update'])->name('admin.teachers.calendar.update');
 
     // Quản lý Pages cho Admin
     Route::get('/pages', [AdminPageController::class, 'index'])->name('admin.pages');
@@ -175,6 +233,12 @@ Route::middleware(['auth:admin', 'verified', 'auto_permission'])->prefix('admin'
     Route::delete('/pages/{page}', [AdminPageController::class, 'destroy'])->name('admin.pages.destroy');
     Route::post('/pages/{page}/restore', [AdminPageController::class, 'restore'])->name('admin.pages.restore')->withTrashed();
     Route::delete('/pages/{page}/force-delete', [AdminPageController::class, 'forceDelete'])->name('admin.pages.force-delete')->withTrashed();
+
+    // Quản lý Leads tiềm năng
+    Route::get('/leads', [LeadController::class, 'index'])->name('admin.leads');
+    Route::delete('/leads/{lead}', [LeadController::class, 'destroy'])->name('admin.leads.destroy');
+    Route::post('/leads/{lead}/restore', [LeadController::class, 'restore'])->name('admin.leads.restore')->withTrashed();
+    Route::delete('/leads/{lead}/force-delete', [LeadController::class, 'forceDelete'])->name('admin.leads.force-delete')->withTrashed();
 
     // Quản lý Khóa học & Lộ trình cho Admin
     Route::get('/courses', [AdminCourseController::class, 'index'])->name('admin.courses');
@@ -236,8 +300,8 @@ Route::middleware(['auth:admin', 'verified', 'auto_permission'])->prefix('admin'
     Route::delete('/permissions/{permission}', [PermissionController::class, 'destroy'])->name('admin.permissions.destroy');
 });
 
-Route::get('/chat-box', [IndexController::class, 'chatbox'])->name('chatbox');
-Route::get('/video-call', [IndexController::class, 'videocall'])->name('videocall');
+
+
 
 
 

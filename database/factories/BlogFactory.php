@@ -29,10 +29,10 @@ class BlogFactory extends Factory
             'desc' => $this->faker->text(150), // Mô tả ngắn
             'content' => $content, // Nội dung HTML
 
-            // Random ảnh từ picsum (ảnh online) hoặc để path ảnh mặc định local của mày
+            // Random ảnh online từ picsum hoặc sử dụng ảnh dự phòng mặc định của dự án
             'thumb' => 'https://picsum.photos/600/400?random=' . rand(1, 10000),
 
-            // Random status: 0 (Normal), 1 (Hot), 2 (Highlight) - Tùy constant của mày
+            // Random status dựa trên các hằng số: 0 (Normal), 1 (Hot), 2 (Highlight)
             'featured_level' => $this->faker->randomElement([0, 0, 0, 1, 2]), // Tỉ lệ ra Hot ít hơn Normal
 
             // Random view từ 100 đến 5000

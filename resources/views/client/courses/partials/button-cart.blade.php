@@ -1,6 +1,6 @@
 <div class="space-y-3 mb-6 md:mb-8 relative z-10">
 
-    @if (Auth::user()->hasInCart($course->id))
+    @if (auth()->guard('web')->check() && auth()->user()->hasInCart($course->id))
         <a href="{{ route('orders.checkout') }}"
             class="w-full py-4 bg-yellow-50 text-yellow-700 border-2 border-yellow-200 rounded-xl md:rounded-2xl font-black text-base md:text-lg flex items-center justify-center gap-2 hover:bg-yellow-100 transition-all">
             <i class="fa-solid fa-cart-shopping"></i>

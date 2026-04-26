@@ -7,6 +7,15 @@ use Carbon\Carbon;
 
 class EnrollmentService
 {
+    private function response(bool $error, string $message = '', $data = null)
+    {
+        return (object) [
+            'error' => $error,
+            'message' => $message,
+            'data' => $data,
+        ];
+    }
+
     public function create($order)
     {
         $order->loadMissing('items');
@@ -63,5 +72,40 @@ class EnrollmentService
             ->update([
                 'status' => Enrollment::STATUS_REFUNDED,
             ]);
+    }
+
+    public function decreaseSession(Enrollment $enrollment)
+    {
+        return $enrollment->deductSession();
+    }
+
+    public function addSession(Enrollment $enrollment)
+    {
+        return $enrollment->addSession();
+    }
+
+    public function validateForBooking($enrollment_id, $user_id)
+    {
+        $enrollment = Enrollment::where('id', $enrollment_id)
+            ->where('user_id', $user_id)
+            ->first();
+
+        if (!$enrollment) {
+            return $this->response(true, 'Gói học không tồn tại hoặc không thuộc về bạn.');
+        }
+
+        if ($enrollment->status !== Enrollment::STATUS_ACTIVE) {
+            return $this->response(true, 'Gói học này không còn hoạt động.');
+        }
+
+        if ($enrollment->remaining_sessions <= 0) {
+            return $this->response(true, 'Gói học này đã hết buổi học.');
+        }
+
+        if ($enrollment->expired_at && Carbon::now()->greaterThan($enrollment->expired_at)) {
+            return $this->response(true, 'Gói học này đã hết hạn sử dụng.');
+        }
+
+        return $this->response(false, '', $enrollment);
     }
 }

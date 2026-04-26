@@ -185,6 +185,11 @@ class Course extends Model
         return $this->hasMany(CourseStage::class)->orderBy('order', 'asc');
     }
 
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
     public function categories()
     {
         return $this->morphToMany(Category::class, 'categorizable');
@@ -208,11 +213,12 @@ class Course extends Model
 
     public function author()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(Admin::class, 'created_by');
     }
+
     public function editor()
     {
-        return $this->belongsTo(User::class, 'updated_by');
+        return $this->belongsTo(Admin::class, 'updated_by');
     }
 
 

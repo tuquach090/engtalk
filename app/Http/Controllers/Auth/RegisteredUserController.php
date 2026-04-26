@@ -100,6 +100,6 @@ class RegisteredUserController extends Controller
 
         Auth::guard('web')->login($user);
 
-        return redirect()->route("student.profile.edit")->with('success', 'Chào mừng bạn đến với Engtalk!');
+        return redirect()->route("student.profile.edit")->with('success', 'Chào mừng bạn đến với One2Eng!');
     }
 }

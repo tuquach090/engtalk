@@ -18,7 +18,7 @@ class BlogController extends Controller
     {
         $categories = Category::blog()->latest()->get();
 
-        $query = Blog::query();
+        $query = Blog::with(['categories', 'author']); // Eager load các relations cần thiết để tránh N+1
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
@@ -96,6 +96,9 @@ class BlogController extends Controller
 
         // Gán user_id
         $validated['created_by'] = Auth::id();
+        if (!empty($validated['thumb'])) {
+            $validated['thumb'] = Str::replace(rtrim(config('app.url'), '/'), '', $validated['thumb']);
+        }
 
         // Tạo bài viết
         $blog = Blog::create($validated);
@@ -126,7 +129,9 @@ class BlogController extends Controller
         $validated = Blog::validation($request, $blog->id);
 
         $validated['updated_by'] = Auth::id();
-
+        if (!empty($validated['thumb'])) {
+            $validated['thumb'] = Str::replace(rtrim(config('app.url'), '/'), '', $validated['thumb']);
+        }
         $blog->update($validated);
 
         $blog->categories()->sync($request->input('category_ids', []));

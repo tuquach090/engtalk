@@ -8,4 +8,13 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('orders:scan-expired-bank')->everyMinute();
+// Hẹn giờ cho Command các khóa học đã mua nhưng chưa thanh toán sẽ bị hủy sau 30 phút nếu không thanh toán
+Schedule::command('orders:scan-expired')
+    ->everyMinute()
+    ->withoutOverlapping();
+
+
+// Hẹn giờ cho Command dọn dẹp ca học chạy mỗi 5 phút một lần
+Schedule::command('booking:complete-past')
+    ->everyFiveMinutes()
+    ->withoutOverlapping();

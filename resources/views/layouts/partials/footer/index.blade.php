@@ -3,7 +3,7 @@
            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                <div class="col-span-1 md:col-span-1">
                    <a href="{{ route('home') }}"
-                       class="text-3xl font-black text-blue-500 tracking-tighter mb-4 block">EngTalk</a>
+                       class="text-3xl font-black text-blue-500 tracking-tighter mb-4 block">One2Eng</a>
                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
                        Nền tảng giáo dục công nghệ cao, kết nối người học và giáo viên toàn cầu.
                    </p>
@@ -30,13 +30,13 @@
                                class="fa-solid fa-phone mt-1 text-blue-500"></i>{{ $globalData['settings']['hotline'] ?? '1900 1234 5678' }}
                        </li>
                        <li class="flex items-start gap-3"><i class="fa-solid fa-envelope mt-1 text-blue-500"></i>
-                           {{ $globalData['settings']['email'] ?? 'support@engtalk.vn' }} </li>
+                           {{ $globalData['settings']['email'] ?? 'support@one2eng.vn' }} </li>
                    </ul>
                </div>
            </div>
 
            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-xs">
-               © 2025 EngTalk Education. All rights reserved. Designed with <i
+               © 2025 One2Eng Education. All rights reserved. Designed with <i
                    class="fa-solid fa-heart text-red-500"></i> by TuQuach.
            </div>
        </div>

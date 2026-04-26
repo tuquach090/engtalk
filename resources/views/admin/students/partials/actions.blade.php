@@ -36,6 +36,15 @@
             @endif
         @endcan
 
+        {{-- Nút Xem chi tiết --}}
+        @can('students.detail')
+            <a href="{{ route('admin.students.detail', $student->id) }}"
+                class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-green-600 hover:bg-green-50 transition border border-transparent hover:border-green-100"
+                title="Xem chi tiết học viên">
+                <i class="fa-solid fa-eye text-xs"></i>
+            </a>
+        @endcan
+
         {{-- Nút Sửa --}}
         @can('students.edit')
             <a href="{{ route('admin.students.edit', $student->id) }}"

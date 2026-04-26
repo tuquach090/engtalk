@@ -16,7 +16,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            {{-- CỘT TRÁI: BIÊN LAI (Giữ nguyên giao diện đẹp từ Admin) --}}
+            {{-- CỘT TRÁI: BIÊN LAI --}}
             <div class="lg:col-span-8 space-y-6">
 
                 <div
@@ -36,12 +36,12 @@
                         <div class="flex flex-col md:flex-row justify-between items-start mb-10">
                             <div>
                                 <h1 class="text-3xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-                                    <i class="fa-solid fa-graduation-cap text-blue-600"></i> EngTalk
+                                    <i class="fa-solid fa-graduation-cap text-blue-600"></i> One2Eng
                                 </h1>
                                 <p class="text-xs text-gray-500 mt-2 max-w-xs leading-relaxed">
                                     Nền tảng học tiếng Anh trực tuyến<br>
                                     Hotline: {{ $globalData['settings']['hotline'] ?? '1900 1234 5678' }}<br>
-                                    Email: {{ $globalData['settings']['email'] ?? 'support@engtalk.vn' }}
+                                    Email: {{ $globalData['settings']['email'] ?? 'support@one2eng.vn' }}
                                 </p>
                             </div>
                             <div class="text-left md:text-right mt-6 md:mt-0">
@@ -84,7 +84,6 @@
                                             } else {
                                                 $icon = "<i class=\"{$method->icon}\"></i>";
                                             }
-
                                         @endphp
 
                                         {!! $icon !!}
@@ -195,7 +194,7 @@
                                         Khóa học được bảo hành trọn đời. Nếu gặp vấn đề kỹ thuật, vui lòng liên hệ CSKH
                                         trong
                                         vòng 24h.
-                                        Biên lai này có giá trị chứng thực thanh toán hợp lệ tại EngTalk.
+                                        Biên lai này có giá trị chứng thực thanh toán hợp lệ tại One2Eng.
                                     </p>
                                 </div>
                                 <div class="hidden md:block w-px h-8 bg-blue-200"></div>
@@ -214,7 +213,7 @@
             {{-- CỘT PHẢI: TRẠNG THÁI & LỊCH SỬ --}}
             <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-6">
 
-                {{-- 1. Card Trạng Thái (Thay cho Action Admin) --}}
+                {{-- 1. Card Trạng Thái --}}
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
                     <h3 class="font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">Trạng thái đơn hàng</h3>
 
@@ -259,20 +258,56 @@
                         @endif
 
                         {{-- Nút In --}}
-                        <button type="button" onclick="alert('Tính năng đang được phát triển')"
+                        <button type="button" onclick="window.print()"
                             class="w-full py-2.5 bg-gray-50 text-gray-700 text-xs font-bold rounded-xl border border-gray-200 hover:bg-white hover:border-gray-300 hover:shadow-sm transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-print"></i> In biên lai
                         </button>
 
                         {{-- Nút Liên hệ --}}
-                        <button type="button" onclick="alert('mở khung chat')"
+                        <a href="{{ route('student.chat') }}" target="_blank"
                             class="w-full py-2.5 bg-white text-blue-600 text-xs font-bold rounded-xl border border-blue-100 hover:bg-blue-50 transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-headset"></i> Hỗ trợ
-                        </button>
+                        </a>
                     </div>
                 </div>
 
-                {{-- 2. Card Lịch Sử (Giữ nguyên logic loop) --}}
+                {{-- 1.5 Card Chứng từ giao dịch (Bank Transfer Proof) --}}
+                @if ($order->transactions && $order->transactions->where('proof_image', '!=', null)->count() > 0)
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 print:hidden">
+                        <h3 class="font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">Chứng từ giao dịch</h3>
+                        <div class="space-y-4">
+                            @foreach ($order->transactions->where('proof_image', '!=', null) as $transaction)
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span
+                                            class="text-xs font-bold {{ $transaction->type === 'refund' ? 'text-red-600' : 'text-green-600' }} uppercase">
+                                            <i
+                                                class="fa-solid {{ $transaction->type === 'refund' ? 'fa-arrow-right-from-bracket' : 'fa-arrow-right-to-bracket' }} mr-1"></i>
+                                            {{ $transaction->type === 'refund' ? 'Biên lai hoàn tiền' : 'Biên lai thanh toán' }}
+                                        </span>
+                                        <span
+                                            class="text-[10px] text-gray-400">{{ $transaction->created_at->format('H:i d/m/Y') }}</span>
+                                    </div>
+                                    <a href="{{ asset('storage/' . $transaction->proof_image) }}" target="_blank"
+                                        class="block relative group border border-gray-200 rounded-xl overflow-hidden hover:border-blue-300 hover:shadow-md transition-all">
+                                        <img src="{{ asset('storage/' . $transaction->proof_image) }}"
+                                            alt="Chứng từ {{ $transaction->type }}"
+                                            class="w-full h-auto object-cover max-h-40">
+                                        <div
+                                            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                            <span
+                                                class="text-white text-xs font-bold bg-black/50 px-3 py-1.5 rounded-lg backdrop-blur-sm">
+                                                <i class="fa-solid fa-magnifying-glass-plus"></i> Xem chi tiết
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                {{-- 2. Card Lịch Sử --}}
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 print:hidden">
                     <h3 class="font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">Tiến trình xử lý</h3>
 

@@ -220,7 +220,7 @@
                                     <i class="fa-solid fa-clock-rotate-left mr-0.5"></i> Truy cập
                                 </p>
                                 <p class="font-bold text-gray-700 text-xs truncate">
-                                    {{ $student->last_login_at ? \Carbon\Carbon::parse($student->last_login_at)->diffForHumans() : 'Chưa login' }}
+                                    {{ $student->last_login_at ? $student->last_login_at->diffForHumans() : 'Chưa login' }}
                                 </p>
                             </div>
 
@@ -327,7 +327,15 @@
             </div>
         </div>
 
+
     </div>
+@endsection
+
+@push('scripts')
+    <script src="https://cdn.tiny.cloud/1/zqy3vy9dp8wtaawm5dr5whqjbdq7iiq4o5z6p6u6hoi6517d/tinymce/8/tinymce.min.js"
+        referrerpolicy="origin" crossorigin="anonymous"></script>
+    <script src="{{ asset('js/index/configTeacherEvaluate.js') }}"></script>
+
 
     <script>
         function studentManager() {
@@ -344,16 +352,8 @@
                     this.deleteId = id;
                     this.studentName = name;
                     this.isDeleteModalOpen = true;
-                },
-
-                toggleStatus(id) {
-                    // Logic gọi API/Ajax để đổi status ở đây
-                    if (confirm('Đổi trạng thái hoạt động cho học viên #' + id + '?')) {
-                        // window.location.href = ...
-                        alert('Giả lập: Đã đổi trạng thái!');
-                    }
                 }
             }
         }
     </script>
-@endsection
+@endpush

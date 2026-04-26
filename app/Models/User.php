@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -10,7 +9,9 @@ use Illuminate\Notifications\Notifiable;
 use App\Notifications\CustomVerifyEmail;
 use App\Traits\HasProfile;
 
-class User extends Authenticatable
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, SoftDeletes, HasProfile;
@@ -132,28 +133,36 @@ class User extends Authenticatable
         return $this->email_verified_at === null;
     }
 
-
-
-
-    // Cart
-    public function cartItems()
+    /**
+     * Lấy count thông báo chưa đọc — dùng chung cho Admin, Teacher, Student.
+     * Gọi $user->unread_count trong View.
+     */
+    public function getUnreadCountAttribute(): int
     {
-        return $this->hasMany(Cart::class);
+        return $this->unreadNotifications->count();
     }
 
-    public function cartCourses()
+    /**
+     * Lấy danh sách thông báo rút gọn (tối đa $limit item) — dùng cho dropdown/sidebar.
+     * Gọi $user->notification_preview trong View.
+     * Vì unreadNotifications được Eloquent cache sau lần đầu load,
+     * cả 2 accessor này chỉ trigger 1 query duy nhất.
+     */
+    public function getNotificationPreviewAttribute(): \Illuminate\Support\Collection
     {
-        return $this->belongsToMany(Course::class, 'carts', 'user_id', 'course_id')
-            ->withTimestamps();
+        $limit = 5;
+        return $this->unreadNotifications->take($limit);
     }
 
-    public function hasInCart($courseId)
+
+
+    public function sentMessages()
     {
-        return $this->cartItems()->where('course_id', $courseId)->exists();
+        return $this->hasMany(ChatMessage::class, 'sender_id');
     }
 
-    public function orders()
+    public function receivedMessages()
     {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(ChatMessage::class, 'receiver_id');
     }
 }

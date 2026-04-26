@@ -27,211 +27,32 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="space-y-6 max-w-6xl mx-auto">
 
-            <div class="lg:col-span-2 space-y-6">
+            {{-- CARD 1: THÔNG TIN & CÀI ĐẶT TÀI KHOẢN --}}
+            <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-gray-100">
+                <h3 class="font-bold text-gray-900 mb-6 flex items-center gap-2 border-b border-gray-50 pb-4 text-lg">
+                    <i class="fa-solid fa-address-card text-blue-500"></i> Hồ sơ học viên & Cài đặt
+                </h3>
 
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-900 mb-6 flex items-center gap-2 border-b border-gray-50 pb-3">
-                        <i class="fa-solid fa-id-card text-blue-500"></i> Thông tin cá nhân
-                    </h3>
-
-                    <div class="flex flex-col md:flex-row gap-8">
-                        <div class="flex-shrink-0 flex flex-col items-center gap-3">
-                            <div class="relative group">
-                                <img src="{{ $student->avatar_url }}" alt="Avatar"
-                                    class="w-32 h-32 rounded-[2rem] object-cover border-4 border-gray-50 shadow-md transition group-hover:border-blue-100">
-                            </div>
-                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Ảnh đại diện</p>
-                        </div>
-
-                        <div class="flex-1 space-y-5">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <div>
-                                    <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Họ
-                                        và tên <span class="text-red-500">*</span></label>
-                                    <input type="text" name="name" value="{{ old('name', $student->name) }}"
-                                        class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-bold text-gray-800 focus:ring-4 focus:ring-blue-50 transition outline-none">
-
-                                    @error('name')
-                                        <div class="text-red-500 text-xs mt-1">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div>
-                                    <label
-                                        class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Email
-                                        (Login) <i class="fa-solid fa-lock text-[10px] ml-1"></i></label>
-                                    <input type="email" value="{{ $student->email }}" disabled readonly
-                                        class="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-xl text-sm font-bold text-gray-500 cursor-not-allowed select-none">
-
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                                <div>
-                                    <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Số
-                                        điện thoại</label>
-                                    <input type="text" name="phone"
-                                        value="{{ old('phone', $student->profile->phone ?? '') }}"
-                                        class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-800 focus:ring-4 focus:ring-blue-50 transition outline-none">
-
-                                    @error('phone')
-                                        <div class="text-red-500 text-xs mt-1">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Ngày
-                                        sinh</label>
-                                    <input type="date" name="date_of_birth"
-                                        value="{{ old('date_of_birth', $student->profile->date_of_birth ?? '') }}"
-                                        class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-600 focus:ring-4 focus:ring-blue-50 transition outline-none">
-
-
-                                    @error('date_of_birth')
-                                        <div class="text-red-500 text-xs mt-1">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Giới
-                                        tính</label>
-                                    <select name="gender"
-                                        class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-600 focus:ring-4 focus:ring-blue-50 transition outline-none cursor-pointer">
-                                        <option value="">-- Chọn --</option>
-                                        <option value="male"
-                                            {{ old('gender', $student->profile->gender ?? '') == 'male' ? 'selected' : '' }}>
-                                            Nam</option>
-                                        <option value="female"
-                                            {{ old('gender', $student->profile->gender ?? '') == 'female' ? 'selected' : '' }}>
-                                            Nữ</option>
-                                        <option value="other"
-                                            {{ old('gender', $student->profile->gender ?? '') == 'other' ? 'selected' : '' }}>
-                                            Khác</option>
-                                    </select>
-
-                                    @error('gender')
-                                        <div class="text-red-500 text-xs mt-1">{{ $message }}</div>
-                                    @enderror
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Địa
-                                    chỉ</label>
-                                <input type="text" name="address"
-                                    value="{{ old('address', $student->profile->address ?? '') }}"
-                                    class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-800 focus:ring-4 focus:ring-blue-50 transition outline-none"
-                                    placeholder="Nhập địa chỉ...">
-
-                                @error('address')
-                                    <div class="text-red-500 text-xs mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <i class="fa-regular fa-calendar-check text-orange-500"></i> Lịch học đã đặt
-                        <span class="ml-auto text-xs font-normal text-gray-400 bg-gray-50 px-2 py-1 rounded-lg">Demo
-                            Data</span>
-                    </h3>
-
-                    <div class="space-y-3">
-                        @php
-                            $dummySchedules = [
-                                [
-                                    'id' => 1,
-                                    'date' => '25/01/2026',
-                                    'time' => '19:00 - 20:30',
-                                    'teacher' => 'Ms. Sarah Nguyen',
-                                    'status' => 'upcoming',
-                                    'class' => 'Giao tiếp 1-1',
-                                    'video' => null, // Chưa có video
-                                ],
-                                [
-                                    'id' => 3,
-                                    'date' => '22/01/2026',
-                                    'time' => '18:00 - 19:30',
-                                    'teacher' => 'Ms. Sarah Nguyen',
-                                    'status' => 'completed', // Đã học xong -> Có video
-                                    'class' => 'Giao tiếp 1-1',
-                                    'video' => 'https://www.youtube.com/embed/dQw4w9WgXcQ', // Link embed video demo
-                                ],
-                                [
-                                    'id' => 2,
-                                    'date' => '20/01/2026',
-                                    'time' => '19:00 - 20:30',
-                                    'teacher' => 'Mr. David Smith',
-                                    'status' => 'completed',
-                                    'class' => 'Luyện Speaking IELTS',
-                                    'video' => 'https://www.youtube.com/embed/tgbNymZ7vqY',
-                                ],
-                            ];
-                        @endphp
-
-                        @foreach ($dummySchedules as $schedule)
+                <div class="flex flex-col md:flex-row gap-8 md:gap-12">
+                    {{-- Cột Trái: Avatar & Trạng thái --}}
+                    <div class="flex-shrink-0 flex flex-col items-center gap-5 md:w-40">
+                        <div class="relative group cursor-pointer">
+                            <img src="{{ $student->avatar_url }}" alt="Avatar"
+                                class="w-32 h-32 rounded-[2rem] object-cover border-4 border-gray-50 shadow-md transition-all duration-300 group-hover:border-blue-100 group-hover:shadow-lg">
                             <div
-                                class="flex items-center gap-4 p-4 rounded-2xl border {{ $schedule['status'] == 'upcoming' ? 'bg-white border-orange-100 shadow-sm' : 'bg-gray-50 border-gray-100' }}">
-
-                                <div
-                                    class="flex-shrink-0 w-14 h-14 rounded-xl {{ $schedule['status'] == 'upcoming' ? 'bg-orange-50 text-orange-600' : 'bg-gray-200 text-gray-500' }} flex flex-col items-center justify-center font-bold">
-                                    <span
-                                        class="text-xs uppercase">{{ \Carbon\Carbon::createFromFormat('d/m/Y', $schedule['date'])->format('M') }}</span>
-                                    <span
-                                        class="text-xl leading-none">{{ \Carbon\Carbon::createFromFormat('d/m/Y', $schedule['date'])->format('d') }}</span>
-                                </div>
-
-                                <div class="flex-1 min-w-0">
-                                    <h4 class="font-bold text-gray-900 text-sm truncate">{{ $schedule['class'] }}</h4>
-                                    <div
-                                        class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs text-gray-500 mt-1">
-                                        <span class="flex items-center gap-1"><i class="fa-regular fa-clock"></i>
-                                            {{ $schedule['time'] }}</span>
-                                        <span class="flex items-center gap-1 truncate"><i
-                                                class="fa-solid fa-chalkboard-user"></i> {{ $schedule['teacher'] }}</span>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center gap-2">
-                                    @if ($schedule['status'] == 'upcoming')
-                                        {{-- Nút Hủy Lớp --}}
-                                        <button type="button"
-                                            onclick="openCancelModal('{{ $schedule['class'] }}', '{{ $schedule['date'] }}')"
-                                            class="w-8 h-8 rounded-lg bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition"
-                                            title="Hủy lớp này">
-                                            <i class="fa-solid fa-ban"></i>
-                                        </button>
-                                    @elseif ($schedule['status'] == 'completed')
-                                        {{-- Nút Xem Lại Video (Thay cho nút Vào lớp/Đã xong) --}}
-                                        <button type="button"
-                                            onclick="openVideoModal('{{ $schedule['video'] }}', '{{ $schedule['class'] }}')"
-                                            class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-600 hover:text-white transition group/btn"
-                                            title="Xem lại buổi học">
-                                            <i
-                                                class="fa-solid fa-circle-play text-lg group-hover/btn:scale-110 transition-transform"></i>
-                                            <span class="text-xs font-bold hidden sm:inline">Xem lại</span>
-                                        </button>
-                                    @endif
-                                </div>
+                                class="absolute inset-0 bg-black/40 hidden group-hover:flex items-center justify-center rounded-[2rem] transition-all">
+                                <i class="fa-solid fa-camera text-white text-xl"></i>
                             </div>
-                        @endforeach
-                    </div>
-                </div>
+                        </div>
 
+                        <div class="w-full h-px bg-gray-100 my-1"></div>
 
-
-            </div>
-
-            <div class="space-y-6">
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-user-gear text-orange-500"></i> Cài đặt tài khoản
-                    </h3>
-                    <div class="space-y-5">
-                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100">
-                            <span class="text-sm font-bold text-gray-700">Trạng thái hoạt động</span>
+                        {{-- Nút Trạng thái hoạt động --}}
+                        <div
+                            class="flex flex-col items-center gap-2 w-full bg-gray-50 p-3 rounded-2xl border border-gray-100">
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Trạng thái</span>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="status" value="active" class="sr-only peer"
                                     {{ $student->is_active ? 'checked' : '' }}>
@@ -239,88 +60,143 @@
                                     class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500">
                                 </div>
                             </label>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Mật khẩu
-                                mới</label>
-                            <div class="relative">
-                                <i class="fa-solid fa-lock absolute left-4 top-3 text-gray-400"></i>
-                                <input type="password" name="password"
-                                    class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-100 placeholder-gray-400"
-                                    placeholder="Để trống nếu không đổi">
-                            </div>
-
-
-                            @error('password')
-                                <div class="text-red-500 text-xs mt-1">{{ $message }}</div>
-                            @enderror
+                            <span
+                                class="text-[10px] font-bold {{ $student->is_active ? 'text-green-600' : 'text-gray-400' }}">
+                                {{ $student->is_active ? 'Đang hoạt động' : 'Đã khóa' }}
+                            </span>
                         </div>
                     </div>
-                </div>
 
+                    {{-- Cột Phải: Form nhập liệu --}}
+                    <div class="flex-1 space-y-6">
+                        {{-- Dòng 1: Tên & Email --}}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">
+                                    Họ và tên <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" name="name" value="{{ old('name', $student->name) }}"
+                                    class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-bold text-gray-800 focus:ring-4 focus:ring-blue-50 transition outline-none">
+                                @error('name')
+                                    <div class="text-red-500 text-xs mt-1.5 font-medium"><i
+                                            class="fa-solid fa-circle-exclamation mr-1"></i>{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide flex items-center gap-1.5">
+                                    Email (Login) <i class="fa-solid fa-lock text-[10px] text-gray-400"></i>
+                                </label>
+                                <input type="email" value="{{ $student->email }}" disabled readonly
+                                    class="w-full px-4 py-3 bg-gray-100 border border-gray-200 rounded-xl text-sm font-bold text-gray-500 cursor-not-allowed select-none">
+                            </div>
+                        </div>
 
-                <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-layer-group text-purple-500"></i> Khóa học đã mua
-                        <span class="ml-auto text-xs font-normal text-gray-400 bg-gray-50 px-2 py-1 rounded-lg">Demo
-                            Data</span>
-                    </h3>
+                        {{-- Dòng 2: SĐT, Ngày sinh, Giới tính --}}
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Số điện
+                                    thoại</label>
+                                <input type="text" name="phone" placeholder="Số điện thoại"
+                                    value="{{ old('phone', $student->profile?->phone ?? '') }}"
+                                    class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-800 focus:ring-4 focus:ring-blue-50 transition outline-none">
+                                @error('phone')
+                                    <div class="text-red-500 text-xs mt-1.5 font-medium"><i
+                                            class="fa-solid fa-circle-exclamation mr-1"></i>{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Ngày
+                                    sinh</label>
+                                <input type="date" name="date_of_birth"
+                                    value="{{ old('date_of_birth', $student->profile?->date_of_birth?->format("Y-m-d") ?? '') }}"
+                                    class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-600 focus:ring-4 focus:ring-blue-50 transition outline-none">
+                                @error('date_of_birth')
+                                    <div class="text-red-500 text-xs mt-1.5 font-medium"><i
+                                            class="fa-solid fa-circle-exclamation mr-1"></i>{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Giới
+                                    tính</label>
+                                <select name="gender"
+                                    class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-600 focus:ring-4 focus:ring-blue-50 transition outline-none cursor-pointer">
+                                    <option value="">-- Chọn --</option>
+                                    <option value="male"
+                                        {{ old('gender', $student->profile?->gender ?? '') == 'male' ? 'selected' : '' }}>
+                                        Nam</option>
+                                    <option value="female"
+                                        {{ old('gender', $student->profile?->gender ?? '') == 'female' ? 'selected' : '' }}>
+                                        Nữ</option>
+                                    <option value="other"
+                                        {{ old('gender', $student->profile?->gender ?? '') == 'other' ? 'selected' : '' }}>
+                                        Khác</option>
+                                </select>
+                                @error('gender')
+                                    <div class="text-red-500 text-xs mt-1.5 font-medium"><i
+                                            class="fa-solid fa-circle-exclamation mr-1"></i>{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
 
-                    <div class="grid grid-cols-1 gap-4">
-                        @php
-                            $dummyCourses = [
-                                [
-                                    'name' => 'IELTS Intensive 7.0+',
-                                    'progress' => 75,
-                                    'status' => 'active',
-                                    'image' => 'https://placehold.co/100x100/3b82f6/white?text=IELTS',
-                                ],
-                                [
-                                    'name' => 'Tiếng Anh Giao Tiếp Business',
-                                    'progress' => 30,
-                                    'status' => 'active',
-                                    'image' => 'https://placehold.co/100x100/8b5cf6/white?text=BIZ',
-                                ],
-                                [
-                                    'name' => 'Ngữ pháp căn bản (Basic)',
-                                    'progress' => 100,
-                                    'status' => 'completed',
-                                    'image' => 'https://placehold.co/100x100/10b981/white?text=GRAM',
-                                ],
-                            ];
-                        @endphp
-
-                        @foreach ($dummyCourses as $course)
-                            <div
-                                class="p-3 bg-gray-50 rounded-2xl border border-gray-100 flex gap-3 hover:border-blue-200 transition group">
-                                <img src="{{ $course['image'] }}" class="w-16 h-16 rounded-xl object-cover shadow-sm">
-                                <div class="flex-1 min-w-0 flex flex-col justify-center">
-                                    <h4 class="font-bold text-gray-800 text-sm truncate" title="{{ $course['name'] }}">
-                                        {{ $course['name'] }}</h4>
-                                    <div class="w-full h-1.5 bg-gray-200 rounded-full mt-2 overflow-hidden">
-                                        <div class="h-full {{ $course['status'] == 'completed' ? 'bg-green-500' : 'bg-blue-500' }} rounded-full"
-                                            style="width: {{ $course['progress'] }}%"></div>
-                                    </div>
-                                    <div class="flex justify-between items-center mt-1">
-                                        <span class="text-[10px] font-bold text-gray-500">{{ $course['progress'] }}% hoàn
-                                            thành</span>
-                                        @if ($course['status'] == 'completed')
-                                            <span
-                                                class="text-[10px] font-bold text-green-600 bg-green-100 px-1.5 py-0.5 rounded">Đã
-                                                xong</span>
-                                        @else
-                                            <span
-                                                class="text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">Đang
-                                                học</span>
-                                        @endif
-                                    </div>
+                        {{-- Dòng 3: Địa chỉ & Mật khẩu --}}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-gray-50">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-1.5 uppercase tracking-wide">Địa
+                                    chỉ</label>
+                                <input type="text" name="address"
+                                    value="{{ old('address', $student->profile?->address ?? '') }}"
+                                    class="w-full px-4 py-3 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-200 rounded-xl text-sm font-medium text-gray-800 focus:ring-4 focus:ring-blue-50 transition outline-none"
+                                    placeholder="Nhập địa chỉ...">
+                                @error('address')
+                                    <div class="text-red-500 text-xs mt-1.5 font-medium"><i
+                                            class="fa-solid fa-circle-exclamation mr-1"></i>{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-orange-500 mb-1.5 uppercase tracking-wide">Đổi
+                                    mật khẩu mới</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-key absolute left-4 top-3.5 text-orange-300"></i>
+                                    <input type="password" name="password"
+                                        class="w-full pl-11 pr-4 py-3 bg-orange-50/50 border border-transparent focus:bg-white focus:border-orange-200 rounded-xl text-sm focus:ring-4 focus:ring-orange-50 transition outline-none placeholder-gray-400"
+                                        placeholder="Để trống nếu không muốn đổi">
                                 </div>
+                                @error('password')
+                                    <div class="text-red-500 text-xs mt-1.5 font-medium"><i
+                                            class="fa-solid fa-circle-exclamation mr-1"></i>{{ $message }}</div>
+                                @enderror
                             </div>
-                        @endforeach
+                        </div>
                     </div>
                 </div>
-
             </div>
+
+            {{-- CARD 2: GHI CHÚ NỘI BỘ (ADMIN) --}}
+            <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-sm border border-gray-100">
+                <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2 border-b border-gray-50 pb-3">
+                    <i class="fa-solid fa-clipboard-user text-purple-500"></i> Ghi chú nội bộ (Admin)
+                </h3>
+                <p
+                    class="text-xs text-gray-500 mb-5 flex items-center gap-1.5 bg-purple-50/50 p-2.5 rounded-xl border border-purple-100/50 w-fit">
+                    <i class="fa-solid fa-circle-info text-purple-400"></i>
+                    Ghi chú này sẽ hiển thị cho Giáo viên khi xem chi tiết ca học. Học viên không nhìn thấy nội dung này.
+                </p>
+
+                <div
+                    class="rounded-2xl overflow-hidden border-2 transition-all @error('admin_note') border-red-400 @else border-gray-100 focus-within:border-purple-400 focus-within:ring-4 focus-within:ring-purple-50 @enderror">
+                    <textarea id="admin-note-editor" name="admin_note" rows="5"
+                        class="w-full border-none focus:ring-0 p-4 text-sm text-gray-700 placeholder-gray-400 outline-none"
+                        placeholder="Nhập lưu ý, đánh giá hoặc tình trạng đặc biệt của học viên...">{{ old('admin_note', $student->admin_note ?? ($student->profile?->admin_note ?? '')) }}</textarea>
+                </div>
+
+                @error('admin_note')
+                    <p class="text-red-500 text-xs font-bold mt-2.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-exclamation"></i> {{ $message }}
+                    </p>
+                @enderror
+            </div>
+
         </div>
 
         <div id="cancelClassModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
@@ -398,6 +274,19 @@
 @endsection
 
 @push('scripts')
+    <script src="https://cdn.tiny.cloud/1/zqy3vy9dp8wtaawm5dr5whqjbdq7iiq4o5z6p6u6hoi6517d/tinymce/8/tinymce.min.js"
+        referrerpolicy="origin" crossorigin="anonymous"></script>
+
+
+    <script src="{{ asset('js/index/configTeacherEvaluate.js') }}"></script>
+
+    <script>
+        $(document).ready(function() {
+            tinymce.init(configTeacherEvaluate('#admin-note-editor', 500));
+        });
+    </script>
+
+
     <script>
         function openVideoModal(videoUrl, title) {
             if (!videoUrl) {

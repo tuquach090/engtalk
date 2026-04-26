@@ -76,7 +76,7 @@
                             <div
                                 class="flex items-center bg-gray-50 rounded-xl px-4 py-3 border border-gray-100 @error('slug') border-red-500 bg-red-50 @enderror">
                                 <span
-                                    class="text-gray-400 text-sm mr-1 hidden md:inline whitespace-nowrap">engtalk.edu/tin-tuc/</span>
+                                    class="text-gray-400 text-sm mr-1 hidden md:inline whitespace-nowrap">one2eng.edu/tin-tuc/</span>
                                 <span class="text-gray-400 text-sm mr-1 md:hidden">.../</span>
                                 <input type="text" name="slug" id="slug" value="{{ old('slug', $blog->slug) }}"
                                     class="bg-transparent border-none outline-none text-sm w-full text-blue-600 font-medium @error('slug') text-red-600 placeholder-red-300 @enderror"

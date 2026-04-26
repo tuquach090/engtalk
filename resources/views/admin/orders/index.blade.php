@@ -56,7 +56,7 @@
                 {{-- Search Box --}}
                 <div class="relative w-full lg:w-96">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
-                    <input type="text" name="search" value="{{ request('search') }}"
+                    <input type="text" name="search" value="{{ request('search') }}" onchange="this.form.submit()"
                         placeholder="Tìm mã đơn, tên, email..."
                         class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-100 outline-none transition font-medium">
                 </div>
@@ -65,21 +65,21 @@
                 <div class="flex items-center gap-3 w-full lg:w-auto overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
 
                     {{-- Date Filter --}}
-                    <input type="date" name="date" value="{{ request('date') }}"
+                    <input type="date" name="date" value="{{ request('date') }}" onchange="this.form.submit()"
                         class="px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-600 outline-none focus:border-blue-500 cursor-pointer min-w-[140px]">
 
                     {{-- Status Filter --}}
-                    <select name="status"
+                    <select name="status" onchange="this.form.submit()"
                         class="px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-600 outline-none focus:border-blue-500 cursor-pointer min-w-[140px] flex-shrink-0">
                         <option value="">Tất cả trạng thái</option>
-                        <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Chờ thanh toán
-                        </option>
-                        <option value="paid" {{ request('status') == 'paid' ? 'selected' : '' }}>Đã thanh toán</option>
-                        <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Đã hủy</option>
+                        @foreach ($statuses as $k => $status)
+                            <option value="{{ $k }}" {{ request('status') == $k ? 'selected' : '' }}>
+                                {{ $status }}</option>
+                        @endforeach
                     </select>
 
                     {{-- Method Filter --}}
-                    <select name="method"
+                    <select name="method" onchange="this.form.submit()"
                         class="px-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm font-bold text-gray-600 outline-none focus:border-blue-500 cursor-pointer min-w-[140px] flex-shrink-0">
                         <option value="">Phương thức</option>
                         @foreach ($methods as $method)
@@ -218,8 +218,19 @@
                                         @endif
 
                                         {{-- Mobile: Hiện phương thức ở đây --}}
-                                        <p class="text-xs text-gray-400 block lg:hidden mt-1">
-                                            {{ $order->payment_method_label }}</p>
+                                        <p
+                                            class="text-xs text-gray-400 block lg:hidden mt-1 flex items-center justify-between gap-1">
+                                            @php
+                                                $icon = '<i class="fa-solid fa-building-columns"></i>';
+                                                $method = $PaymentClass::getMethodById($order->payment_method);
+                                                if ($method->icon_type == 'svg') {
+                                                    $icon = "<img src=\"{$method->icon}\" alt=\"{$method->name}\" class=\"w-5\">";
+                                                } else {
+                                                    $icon = "<i class=\"{$method->icon} text-lg\"></i>";
+                                                }
+                                            @endphp
+                                            {!! $icon !!} {{ $method->name }}
+                                        </p>
                                     </div>
                                 </td>
 
@@ -231,11 +242,18 @@
                                         </div>
                                         <div>
                                             <span
-                                                class="text-gray-700 text-xs font-bold block">{{ $order->payment_method_label }}</span>
-                                            @if ($order->payment_method == 'bank_transfer' && $order->status == 'pending')
-                                                <span class="text-[10px] text-orange-500 italic animate-pulse">Chờ xác
-                                                    nhận</span>
-                                            @endif
+                                                class="text-gray-700 text-xs font-bold block flex justify-between items-center gap-1">
+                                                @php
+                                                    $icon = '<i class="fa-solid fa-building-columns"></i>';
+                                                    $method = $PaymentClass::getMethodById($order->payment_method);
+                                                    if ($method->icon_type == 'svg') {
+                                                        $icon = "<img src=\"{$method->icon}\" alt=\"{$method->name}\" class=\"w-5\">";
+                                                    } else {
+                                                        $icon = "<i class=\"{$method->icon} text-lg\"></i>";
+                                                    }
+                                                @endphp
+                                                {!! $icon !!} {{ $method->name }}
+                                            </span>
                                         </div>
                                     </div>
                                 </td>

@@ -12,6 +12,7 @@ class StudentProfile extends Model
 
     protected $casts = [
         'social_links' => 'array',
+        'date_of_birth' => 'date',
     ];
 
     protected $fillable = [
@@ -20,10 +21,22 @@ class StudentProfile extends Model
         'gender', // enum: 'male', 'female', 'other'
         'phone',
         'date_of_birth',
+        'admin_note'
     ];
+
 
     public function student()
     {
         return $this->belongsTo(Student::class, 'user_id');
+    }
+
+    public function getGenderTextAttribute()
+    {
+        return match ($this->gender) {
+            'male' => 'Nam',
+            'female' => 'Nữ',
+            'other' => 'Khác',
+            default => 'Chưa cập nhật',
+        };
     }
 }

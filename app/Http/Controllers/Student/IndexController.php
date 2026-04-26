@@ -8,33 +8,51 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Enrollment;
 use App\Models\Order;
-use Illuminate\Support\Facades\Hash;
+use App\Models\Schedule;
 use App\Services\UploadService;
+use App\Services\BookingService;
 
 class IndexController extends Controller
 {
-    protected $uploadService;
+    protected $uploadService, $bookingService;
 
-    public function __construct(UploadService $uploadService)
+    public function __construct(UploadService $uploadService, BookingService $bookingService)
     {
         $this->uploadService = $uploadService;
+        $this->bookingService = $bookingService;
     }
+
     /**
      * Display a listing of the resource.
      */
     public function index(request $request): View
     {
         $user = Auth::user();
-        $orders = Order::where('user_id', $user->id)->latest()->paginate(3, ['*'], 'orders_table')->onEachSide(0);
-        $enrollments = Enrollment::where('user_id', $user->id)->latest()->paginate(3, ['*'], 'enrollments_table');
+        $userId = $user->id;
+
+        $orders = Order::with('items')->where('user_id', $userId)->latest()->paginate(3, ['*'], 'orders_table')->onEachSide(0);
+        $enrollments = Enrollment::with('course')->where('user_id', $userId)->latest()->paginate(3, ['*'], 'enrollments_table');
+
+        $upcomingBookings  = $this->bookingService->getUpcomingBookings($userId);
+        $completedBookings = $this->bookingService->getHistoryBookings($userId);
+        $cancelledBookings = $this->bookingService->getCancelledBookings($userId);
+
+        $nearestBooking = $upcomingBookings->first();
+
         return view('student.index', compact(
             'user',
             'orders',
-            'enrollments'
+            'enrollments',
+            'upcomingBookings',
+            'completedBookings',
+            'cancelledBookings',
+            'nearestBooking'
         ));
     }
+
 
     /**
      * Display the user's profile form.

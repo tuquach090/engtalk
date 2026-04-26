@@ -92,9 +92,9 @@
             @foreach ($roles as $role)
                 @if ($role->name == 'SUPERADMIN')
                     {{-- ITEM 1: SUPER ADMIN (Khóa cứng) --}}
-                    @include('admin/roles/cards/role-superadmin-card', ['role' => $role])
+                    @include('admin.roles.cards.role-superadmin-card', ['role' => $role])
                 @else
-                    @include('admin/roles/cards/role-card', ['role' => $role])
+                    @include('admin.roles.cards.role-card', ['role' => $role])
                 @endif
             @endforeach
         </div>

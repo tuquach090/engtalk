@@ -36,20 +36,22 @@ return [
     */
 
     'guards' => [
-        'web' => [ // Mặc định dành cho Student
+        'web' => [
             'driver' => 'session',
             'provider' => 'users',
         ],
 
         'admin' => [ // Dành cho Admin
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'admins',
         ],
+
 
         'teacher' => [ // Dành cho Teacher
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'teachers', // Dùng provider riêng trả về App\Models\Teacher
         ],
+
     ],
 
     /*
@@ -72,14 +74,20 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
+            'model' => App\Models\Student::class,
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'teachers' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Teacher::class,
+        ],
+
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Admin::class,
+        ],
     ],
+
 
     /*
     |--------------------------------------------------------------------------
@@ -121,5 +129,19 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Email Verification
+    |--------------------------------------------------------------------------
+    |
+    | The expiry time is the number of minutes that the email verification
+    | link will be considered valid.
+    |
+    */
+
+    'verification' => [
+        'expire' => 60,
+    ],
 
 ];

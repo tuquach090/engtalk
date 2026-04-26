@@ -7,12 +7,13 @@ use App\Models\Category;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class CourseController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Course::query()->with('categories'); // Eager load category để tránh N+1 query
+        $query = Course::query()->with(['categories', 'author', 'editor']); // Eager load category, author và editor để tránh N+1 query
 
         // 1. Tìm kiếm theo tên
         if ($request->filled('q')) {
@@ -58,6 +59,9 @@ class CourseController extends Controller
     {
         $validated = Course::validation($request);
         $validated['created_by'] = Auth::id();
+        if (!empty($validated['thumb'])) {
+            $validated['thumb'] = Str::replace(rtrim(config('app.url'), '/'), '', $validated['thumb']);
+        }
         $course = Course::create($validated);
         if (!empty($validated['stages'])) {
             $course->stages()->createMany($validated['stages']);
@@ -82,6 +86,9 @@ class CourseController extends Controller
     {
         $validated = Course::validation($request, $course->id);
         $validated['updated_by'] = Auth::id();
+        if (!empty($validated['thumb'])) {
+            $validated['thumb'] = Str::replace(rtrim(config('app.url'), '/'), '', $validated['thumb']);
+        }
         $course->update($validated);
 
         $stagesData = $request->input('stages');

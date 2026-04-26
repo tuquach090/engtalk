@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use App\Models\Payment;
+use App\Models\Student;
 use App\Observers\OrderObserver;
 
 
@@ -69,17 +70,26 @@ class Order extends Model
         };
     }
 
-    public static function getLabelByStatus($status)
+    public static function getLabelByStatus($status = null)
     {
-        return match ($status) {
+        $list = [
             self::STATUS_PENDING    => 'Chờ thanh toán',
             self::STATUS_PAID       => 'Đã thanh toán',
             self::STATUS_FAILED     => 'Thất bại',
             self::STATUS_CANCELLED  => 'Đã hủy',
             self::STATUS_REFUNDED   => 'Đã hoàn tiền',
             self::STATUS_PROCESSING => 'Chờ xử lý',
-            default => 'Không xác định',
-        };
+        ];
+
+        if (!$status) {
+            return $list;
+        }
+
+        if (!array_key_exists($status, $list)) {
+            return 'Không xác định';
+        }
+
+        return $list[$status];
     }
 
     public function getStatusLabelAttribute()
@@ -201,7 +211,7 @@ class Order extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Student::class, 'user_id');
     }
 
     public function items()
@@ -218,6 +228,11 @@ class Order extends Model
     public function transactions()
     {
         return $this->hasMany(Transaction::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
     }
 
     public function transactionPayment()

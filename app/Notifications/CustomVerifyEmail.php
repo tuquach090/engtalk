@@ -10,7 +10,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\URL;
 
-class CustomVerifyEmail extends Notification
+class CustomVerifyEmail extends Notification implements ShouldQueue
 {
     use Queueable;
 
@@ -50,7 +50,7 @@ class CustomVerifyEmail extends Notification
 
         // 2. Trả về View tùy chỉnh (file emails/verify-account.blade.php)
         return (new MailMessage)
-            ->subject('Kích hoạt tài khoản EngTalk') // Tiêu đề Email
+            ->subject('Kích hoạt tài khoản One2Eng') // Tiêu đề Email
             ->view('emails.verify-account', [
                 'url' => $verificationUrl, // Truyền biến $url sang View
                 'user' => $notifiable      // Truyền thông tin User sang View (để hiện tên)

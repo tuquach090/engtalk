@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Đội Ngũ Giáo Viên | EngTalk - Chuyên Gia Bản Ngữ & Việt Nam')
+@section('title', 'Đội Ngũ Giáo Viên | One2Eng - Chuyên Gia Bản Ngữ & Việt Nam')
 @section('styles')
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('css/index/custom-select2.css') }}">
@@ -27,7 +27,7 @@
                     <div class="flex-1 flex items-center px-4 relative">
                         <i class="fa-solid fa-magnifying-glass text-gray-400 absolute left-4"></i>
                         <input type="text" placeholder="Tên, IELTS, TOEIC..." name="search"
-                            class="w-full pl-8 py-3 text-gray-900 outline-none bg-transparent placeholder-gray-400 text-sm sm:text-base">
+                            class="w-full pl-8 py-3 text-gray-900 outline-none border-none focus:ring-0 bg-transparent placeholder-gray-400 text-sm sm:text-base">
                     </div>
                     <button
                         class="w-full sm:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl sm:rounded-full transition shadow-lg active:scale-95">
@@ -123,9 +123,12 @@
                             <h3 class="text-xl font-black text-gray-900 group-hover:text-blue-600 transition">
                                 {{ $teacher->name }}
                             </h3>
-                            <div
-                                class="flex items-center gap-1 text-yellow-400 bg-yellow-50 px-2 py-1 rounded-lg text-xs font-black">
-                                <i class="fa-solid fa-star"></i> 5.0
+                            <div title="{{ $teacher->reviews_count }} đánh giá"
+                                class="flex items-center gap-1 text-yellow-500 bg-yellow-50 px-2.5 py-1 rounded-lg text-xs font-black border border-yellow-100/50 shadow-sm cursor-help transition-transform hover:scale-105">
+
+                                <i class="fa-solid fa-star"></i>
+                                {{ number_format($teacher->reviews_avg_rating ?? 0, 1) }}
+
                             </div>
                         </div>
                         <p class="text-gray-500 text-sm line-clamp-2 mb-5 leading-relaxed">{{ $teacher->profile->bio }}</p>

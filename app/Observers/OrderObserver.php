@@ -4,7 +4,13 @@ namespace App\Observers;
 
 use App\Models\Order;
 use App\Models\OrderHistory;
+use App\Models\Admin;
+use App\Notifications\OrderCreatedNotification;
+use App\Notifications\OrderPaidNotification;
+use App\Notifications\OrderFailedNotification;
+use App\Notifications\OrderRefundedNotification;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
 class OrderObserver
@@ -23,6 +29,24 @@ class OrderObserver
             'title'          => "Đơn hàng được tạo mới",
             'description'    => "Khởi tạo đơn hàng",
         ]);
+
+        // Gửi thông báo đơn hàng mới
+        $admins = $this->getAdminsToNotify($order);
+        Notification::send($admins, new OrderCreatedNotification($order));
+        if ($order->user) {
+            $order->user->notify(new OrderCreatedNotification($order));
+        }
+    }
+
+    /**
+     * Dò tìm Admin phụ trách học viên (nếu có), nếu không có gửi cho toàn bộ Admin
+     */
+    private function getAdminsToNotify(Order $order)
+    {
+        if ($order->user && $order->user->managers()->count() > 0) {
+            return $order->user->managers;
+        }
+        return Admin::all();
     }
 
     /**
@@ -31,7 +55,7 @@ class OrderObserver
     public function updated(Order $order)
     {
         // Kiểm tra xem cột 'status' có bị thay đổi không?
-        if ($order->isDirty('status')) {
+        if ($order->wasChanged('status')) {
             $actor = $this->getActorInfo();
             // Lấy giá trị cũ và mới
             $oldStatus = $order->getOriginal('status');
@@ -50,6 +74,31 @@ class OrderObserver
                 'title'           => "Trạng thái thay đổi: " . Str::upper($newStatusLabel),
                 'description'     => "Chuyển từ $oldStatusLabel sang $newStatusLabel",
             ]);
+
+            // Trích xuất list admin để gửi thông báo
+            $admins = $this->getAdminsToNotify($order);
+
+            switch ($newStatus) {
+                case Order::STATUS_PAID:
+                    Notification::send($admins, new OrderPaidNotification($order));
+                    if ($order->user) {
+                        $order->user->notify(new OrderPaidNotification($order));
+                    }
+                    break;
+                case Order::STATUS_FAILED:
+                case Order::STATUS_CANCELLED:
+                    Notification::send($admins, new OrderFailedNotification($order));
+                    if ($order->user) {
+                        $order->user->notify(new OrderFailedNotification($order));
+                    }
+                    break;
+                case Order::STATUS_REFUNDED:
+                    Notification::send($admins, new OrderRefundedNotification($order));
+                    if ($order->user) {
+                        $order->user->notify(new OrderRefundedNotification($order));
+                    }
+                    break;
+            }
         }
     }
 

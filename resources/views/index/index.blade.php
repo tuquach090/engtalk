@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'EngTalk - Phá bỏ rào cản ngôn ngữ, kết nối toàn cầu')
+@section('title', 'One2Eng - Phá bỏ rào cản ngôn ngữ, kết nối toàn cầu')
 @section('styles')
     <style>
         /* Custom Animation: Floating (Lơ lửng) */
@@ -64,7 +64,7 @@
 
             <div class="absolute inset-0 z-0">
                 <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1920&auto=format&fit=crop"
-                    class="w-full h-full object-cover filter blur-[2px] brightness-[0.5] scale-105" alt="EngTalk Hero">
+                    class="w-full h-full object-cover filter blur-[2px] brightness-[0.5] scale-105" alt="One2Eng Hero">
             </div>
 
             <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
@@ -305,7 +305,7 @@
                             Không chỉ là học, <br>đó là sự <span class="text-blue-600">trải nghiệm</span>.
                         </h2>
                         <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-                            Chúng tôi loại bỏ cách học thụ động truyền thống. Tại EngTalk, bạn là trung tâm của lớp học,
+                            Chúng tôi loại bỏ cách học thụ động truyền thống. Tại One2Eng, bạn là trung tâm của lớp học,
                             giáo
                             viên là người dẫn đường, và công nghệ là công cụ hỗ trợ đắc lực.
                         </p>
@@ -521,7 +521,7 @@
                             <i :class="faqOpen === 1 ? 'fa-minus' : 'fa-plus'" class="fa-solid text-blue-600 text-sm"></i>
                         </button>
                         <div x-show="faqOpen === 1" class="px-6 py-4 text-gray-600 border-t border-gray-100 bg-gray-50">
-                            Có. EngTalk cung cấp 01 buổi học thử miễn phí (30 phút).
+                            Có. One2Eng cung cấp 01 buổi học thử miễn phí (30 phút).
                         </div>
                     </div>
                     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
@@ -543,7 +543,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
                     <i class="fa-solid fa-quote-left text-4xl text-blue-200 mb-4"></i>
-                    <h2 class="text-3xl md:text-4xl font-black text-gray-900">Người học nói gì về EngTalk?</h2>
+                    <h2 class="text-3xl md:text-4xl font-black text-gray-900">Người học nói gì về One2Eng?</h2>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -556,7 +556,7 @@
                         <p class="text-gray-600 italic mb-6 leading-relaxed">"Mình từng rất sợ nói tiếng Anh vì sợ sai ngữ
                             pháp. Nhưng sau 2 tháng học với cô Sarah, mình đã tự tin phỏng vấn xin việc và đậu vào công ty
                             đa
-                            quốc gia. Cảm ơn EngTalk!"</p>
+                            quốc gia. Cảm ơn One2Eng!"</p>
                         <div class="flex items-center gap-4">
                             <img src="https://i.pravatar.cc/100?img=12"
                                 class="w-12 h-12 rounded-full border-2 border-white">
@@ -596,7 +596,7 @@
                         </div>
                         <p class="text-gray-600 italic mb-6 leading-relaxed">"Ban đầu mình định cho con học trung tâm,
                             nhưng
-                            học online 1:1 ở EngTalk hiệu quả hơn hẳn. Bé nhà mình 8 tuổi giờ phát âm chuẩn hơn cả mẹ, rất
+                            học online 1:1 ở One2Eng hiệu quả hơn hẳn. Bé nhà mình 8 tuổi giờ phát âm chuẩn hơn cả mẹ, rất
                             tự
                             tin giao tiếp."</p>
                         <div class="flex items-center gap-4">

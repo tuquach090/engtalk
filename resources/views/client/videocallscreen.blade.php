@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EngTalk Video Room</title>
+    <title>One2Eng Video Room</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
@@ -34,7 +34,7 @@
             <div
                 class="absolute top-0 left-0 w-full p-4 z-10 bg-gradient-to-b from-black/70 to-transparent flex justify-between items-start">
                 <div>
-                    <h1 class="text-lg font-bold tracking-wide">EngTalk: Business English</h1>
+                    <h1 class="text-lg font-bold tracking-wide">One2Eng: Business English</h1>
                     <span class="text-xs text-gray-300 flex items-center gap-1">
                         <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> 00:12:45
                     </span>

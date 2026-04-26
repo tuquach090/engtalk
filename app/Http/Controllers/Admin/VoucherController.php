@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\VoucherRequest;
 use App\Models\Voucher;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class VoucherController extends Controller
 {

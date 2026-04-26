@@ -50,7 +50,7 @@ class Enrollment extends Model
         // Tự động chuyển về đối tượng Carbon để xử lý ngày tháng
         'expired_at'         => 'datetime',
         'last_booking_at'    => 'datetime',
-
+        'activated_at'       => 'datetime',
         // Ép kiểu số
         'price_paid'         => 'integer',
         'total_sessions'     => 'integer',
@@ -110,11 +110,26 @@ class Enrollment extends Model
         return round(($this->remaining_sessions / $this->total_sessions) * 100, 2);
     }
 
+    public function getExpiredAtYmdAttribute()
+    {
+        return $this->expired_at ? $this->expired_at->format('Y-m-d') : '';
+    }
+
+    public function getCreatedAtDmyAttribute()
+    {
+        return $this->created_at ? $this->created_at->format('d/m/Y') : 'N/A';
+    }
+
+    public function getIsRefundedAttribute()
+    {
+        return $this->status === self::STATUS_REFUNDED;
+    }
+
     // --- RELATIONSHIPS ---
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Student::class);
     }
 
     public function course()
@@ -139,12 +154,22 @@ class Enrollment extends Model
         return $query->where('enrollments.status', self::STATUS_ACTIVE);
     }
 
+    public function scopeBookable($query)
+    {
+        return $query->where('status', self::STATUS_ACTIVE)
+            ->where('remaining_sessions', '>', 0)
+            ->where(function ($q) {
+                $q->whereNull('expired_at')
+                    ->orWhere('expired_at', '>', now());
+            });
+    }
+
     // --- HELPER FUNCTIONS ---
 
     /**
      * Kiểm tra xem gói này có thể book lịch được không
      */
-    public function canBook()
+    public function isBookable()
     {
         // 1. Phải đang active
         if ($this->status !== self::STATUS_ACTIVE) {
@@ -169,18 +194,33 @@ class Enrollment extends Model
      */
     public function deductSession($count = 1)
     {
-        if ($this->remaining_sessions < $count) {
-            return false;
+        // Yêu cầu Database trực tiếp kiểm tra xem số buổi còn lại có đủ để trừ không
+        $updated = self::where('id', $this->id)
+            ->where('remaining_sessions', '>=', $count)
+            ->decrement('remaining_sessions', $count);
+
+        if (!$updated) {
+            throw new \Exception('Gói học của bạn không đủ số buổi để đặt lịch.');
         }
 
-        $this->decrement('remaining_sessions', $count);
         $this->update(['last_booking_at' => now()]);
 
-        // Nếu hết buổi thì có thể chuyển status
-        if ($this->remaining_sessions == 0) {
+        // Tính lại số buổi hiện tại sau khi trừ
+        $currentSessions = $this->fresh()->remaining_sessions;
+        if ($currentSessions == 0) {
             $this->update(['status' => self::STATUS_EXHAUSTED]);
         }
 
+        return true;
+    }
+
+    /**
+     * Cộng buổi học (dùng cho admin tặng buổi học hoặc học viên hủy lớp hoàn lại buổi học)
+     */
+
+    public function addSession($count = 1)
+    {
+        $this->increment('remaining_sessions', $count);
         return true;
     }
 }

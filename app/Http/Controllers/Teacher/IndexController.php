@@ -4,39 +4,65 @@ namespace App\Http\Controllers\Teacher;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
-use Illuminate\Http\RedirectResponse;
-use App\Http\Requests\ProfileUpdateRequest;
-use Illuminate\Support\Facades\Redirect;
 use App\Models\Category;
 use App\Helpers\CountryHelper;
 use App\Helpers\SocialMedia;
 use App\Http\Requests\StoreTeacherRequest;
+use App\Models\Booking;
 use App\Models\Teacher;
-use Illuminate\Support\Facades\Auth as FacadesAuth;
+use App\Services\BookingService;
 use App\Services\UploadService;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class IndexController extends Controller
 {
-    protected $uploadService;
+    protected $uploadService, $bookingService;
 
-    public function __construct(UploadService $uploadService)
+    public function __construct(UploadService $uploadService, BookingService $bookingService)
     {
         $this->uploadService = $uploadService;
+        $this->bookingService = $bookingService;
     }
 
     /**
      * Display a listing of the resource.
      */
-    public function index()
+
+    public function index(Request $request)
     {
-        return view('teacher.index');
+        $teacherId = Auth::guard('teacher')->id();
+        $teacher = Teacher::where('id', $teacherId)
+            ->withCount('reviews')
+            ->withAvg('reviews', 'rating')
+            ->first();
+
+
+        $recentReviews = $teacher->reviews()
+            ->with('student')
+            ->latest()
+            ->paginate(2, ['*'], 'reviews_page');
+
+        $history_date_from = $request->input('history_date_from', null);
+        $history_date_to = $request->input('history_date_to', null);
+
+
+        $upcomingBookings  = $this->bookingService->getUpcomingBookings($teacherId, 'teacher');
+        $historyBookings = $this->bookingService->getHistoryBookings($teacherId, 'teacher', 5, 'history_page', $history_date_from, $history_date_to);
+        $cancelledBookings = $this->bookingService->getCancelledBookings($teacherId, 'teacher');
+
+        $nearestBooking = $upcomingBookings->first();
+
+        return view('teacher.index', compact(
+            'teacher',
+            'recentReviews',
+            'nearestBooking',
+            'upcomingBookings',
+            'historyBookings',
+            'cancelledBookings'
+        ));
     }
 
-    public function calendar()
-    {
-        return view('teacher.calendar');
-    }
 
     /**
      * Display the user's profile form.
@@ -45,7 +71,7 @@ class IndexController extends Controller
     {
         $categories = Category::teacher()->get();
         $countries = CountryHelper::getCountries();
-        $teacher = Teacher::where('id', FacadesAuth::id())->with('categories', 'profile')->first();
+        $teacher = Teacher::where('id', Auth::id())->with('categories', 'profile')->first();
         return view('teacher.profile.index', [
             'teacher' => $teacher,
             'categories' => $categories,

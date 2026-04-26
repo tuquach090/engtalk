@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>@yield('title', 'EngTalk - Học Tiếng Anh Trực Tuyến')</title>
+    <title>@yield('title', 'One2Eng - Học Tiếng Anh Trực Tuyến')</title>
     <meta name="description" content="@yield('meta_desc', 'Nền tảng học tiếng Anh giao tiếp, luyện thi TOEIC/IELTS tốt nhất hiện nay.')">
 
 
     <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 

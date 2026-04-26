@@ -5,39 +5,8 @@
 @section('styles')
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="{{ asset('css/admin/select2-custom.css') }}">
     <style>
-        /* Select2 Customization */
-        .select2-container {
-            z-index: 100000 !important;
-            width: 100% !important;
-        }
-
-        .select2-selection {
-            height: 48px !important;
-            display: flex !important;
-            align-items: center !important;
-            border-radius: 0.75rem !important;
-            border-color: #f3f4f6 !important;
-            background-color: #f9fafb !important;
-        }
-
-        .select2-selection__arrow {
-            top: 50% !important;
-            transform: translateY(-50%) !important;
-            right: 10px !important;
-        }
-
-        .select2-results__option {
-            padding: 8px 12px !important;
-            font-size: 14px;
-        }
-
-        .select2-dropdown {
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
 
         /* Sortable Ghost Class */
         .sortable-ghost {

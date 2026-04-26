@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Hệ Thống Khóa Học | EngTalk Education')
+@section('title', 'Hệ Thống Khóa Học | One2Eng Education')
 
 @section('styles')
     <style>
@@ -55,7 +55,7 @@
                     <span class="text-blue-600">chuẩn quốc tế</span>
                 </h1>
                 <p class="text-gray-500 text-lg" data-aos="fade-up" data-aos-delay="100">
-                    Lộ trình học tập được cá nhân hóa giúp bạn bứt phá ngôn ngữ chỉ sau 3 tháng học tập tại EngTalk.
+                    Lộ trình học tập được cá nhân hóa giúp bạn bứt phá ngôn ngữ chỉ sau 3 tháng học tập tại One2Eng.
                 </p>
             </div>
 

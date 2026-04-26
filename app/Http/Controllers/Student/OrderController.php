@@ -15,7 +15,7 @@ class OrderController extends Controller
 {
     public function detail($orderCode)
     {
-        $order = Order::with('user', 'items')->where('order_code', $orderCode)->firstOrFail();
+        $order = Order::with('user', 'items', 'transactions', 'histories')->where('order_code', $orderCode)->firstOrFail();
         $PaymentClass = Payment::class;
         $OrderClass = Order::class;
         $NumberHelper = NumberHelper::class;

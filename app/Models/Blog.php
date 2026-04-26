@@ -126,12 +126,12 @@ class Blog extends Model
     // Người tạo bài viết (Tác giả)
     public function author()
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(Admin::class, 'created_by');
     }
     // Người sửa bài viết
     public function editor()
     {
-        return $this->belongsTo(User::class, 'updated_by');
+        return $this->belongsTo(Admin::class, 'updated_by');
     }
 
     public function getParsedContentAttribute()

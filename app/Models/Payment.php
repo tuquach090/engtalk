@@ -16,7 +16,7 @@ class Payment extends Model
     const EVENT_CREATE_REQUEST = 'create_request';   // Tạo QR Bank, gọi API lấy link thanh toán
     const EVENT_CALLBACK_RETURN = 'callback_return'; // User thanh toán xong, bị redirect về web (GET Request)
     const EVENT_USER_CANCEL     = 'user_cancel';     // User bấm nút "Hủy đơn" (Dùng cho Bank Transfer)
-    const EVENT_USER_CONFIRM    = 'user_confirm';    // User bấm nút "Tôi đã chuyển khoản" (Dùng cho Bank Transfer)
+    const EVENT_USER_CONFIRM    = 'user_confirm';    // Ghi nhận sự kiện hệ thống báo chuyển khoản thành công
     const EVENT_WEBHOOK_IPN     = 'webhook_ipn';     // Momo/VNPAY bắn webhook
     const EVENT_QUERY_STATUS    = 'query_status';    // Cronjob tự đi hỏi trạng thái
     const EVENT_REFUND          = 'refund_request';  // Admin hoàn tiền
@@ -73,7 +73,10 @@ class Payment extends Model
         ];
     }
 
-
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
+    }
     public static function methods()
     {
         $methods = self::listMethod();

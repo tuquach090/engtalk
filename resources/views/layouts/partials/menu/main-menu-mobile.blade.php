@@ -1,5 +1,5 @@
 <div class="p-6">
-    <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Khám phá EngTalk</p>
+    <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Khám phá One2Eng</p>
     <nav class="flex flex-col gap-2">
 
         @if (isset($globalData['menus']['mobile']) && $globalData['menus']['mobile'])

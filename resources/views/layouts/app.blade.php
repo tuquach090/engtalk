@@ -5,15 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{-- Favicon từ .env --}}
-    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
-    <title>@yield('title', 'EngTalk - Học Tiếng Anh Trực Tuyến')</title>
+    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
+    <title>@yield('title', 'One2Eng - Học Tiếng Anh Trực Tuyến')</title>
     <meta name="description" content="@yield('meta_desc', 'Nền tảng học tiếng Anh giao tiếp, luyện thi TOEIC/IELTS tốt nhất hiện nay.')">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Alpine.js -->
-    <script src="//unpkg.com/alpinejs" defer></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- AOS CSS -->
@@ -72,6 +74,7 @@
 
     @yield('link')
     @yield('styles')
+
 </head>
 
 <body x-data="appManager()" x-init="alertHeight = $refs.alertBanner ? $refs.alertBanner.offsetHeight : 0"
@@ -89,7 +92,7 @@
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
                     <div class="text-xl font-extrabold text-blue-600 tracking-tighter">
-                        Eng<span class="text-gray-900">Talk</span>
+                        One2<span class="text-gray-900">Eng</span>
                     </div>
                 </div>
             </div>
@@ -110,7 +113,7 @@
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
                     <a href="{{ route('home') }}" class="text-2xl font-extrabold text-blue-600 tracking-tighter">
-                        Eng<span class="text-gray-900">Talk</span>
+                        One2<span class="text-gray-900">Eng</span>
                     </a>
                 </div>
 
@@ -171,24 +174,20 @@
 
                     {{-- 2. Thông báo - HIỆN CHO CẢ GV & HV --}}
                     @if (Auth::guard('web')->check() || Auth::guard('teacher')->check())
-                        <div x-data="{ openNotify: false }" class="relative">
-                            <button @click="openNotify = !openNotify"
-                                class="p-2 text-gray-500 hover:text-blue-600 transition relative">
-                                <i class="fa-solid fa-bell text-xl"></i>
+                        @php
+                            $user = Auth::guard('teacher')->user() ?? Auth::guard('web')->user();
+                            $unreadCount = $user ? $user->unread_count : 0;
+                        @endphp
+                        <button type="button" @click.prevent="notifyOpen = true"
+                            class="relative p-2 text-gray-500 hover:text-blue-600 transition">
+                            <i class="fa-solid fa-bell text-xl"></i>
+                            @if ($unreadCount > 0)
                                 <span
-                                    class="absolute top-1.5 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
-                            </button>
-
-                            {{-- Dropdown thông báo rút gọn --}}
-                            <div x-show="openNotify" @click.away="openNotify = false" x-cloak
-                                class="absolute right-0 mt-3 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 py-4 z-[120]">
-                                <p class="px-4 pb-2 text-sm font-bold text-gray-900 border-b border-gray-50">Thông báo
-                                    mới</p>
-                                <div class="max-h-60 overflow-y-auto p-4 text-center text-sm text-gray-400">
-                                    Chưa có thông báo nào
-                                </div>
-                            </div>
-                        </div>
+                                    class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-red-500 rounded-full border border-white flex items-center justify-center text-white text-[10px] font-bold">
+                                    {{ $unreadCount > 99 ? '99+' : $unreadCount }}
+                                </span>
+                            @endif
+                        </button>
                     @endif
                 </div>
                 @php
@@ -231,6 +230,9 @@
         @include('vendor.cart.index')
     @endif
 
+    {{-- NOTIFICATION SIDEBAR --}}
+    @include('layouts.partials.notifications.sidebar')
+
     @if (request()->get('verified') == 1)
         <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)"
             class="fixed bottom-5 right-5 bg-green-600 text-white px-6 py-4 rounded-2xl shadow-lg z-[100]">
@@ -256,6 +258,7 @@
                 showLogin: @json(session('openLogin', false)),
                 showRegister: @json(session('openRegister', false)),
                 cartOpen: @json(session('openCart'), false),
+                notifyOpen: false,
                 faqOpen: null,
                 alertHeight: 0
             }

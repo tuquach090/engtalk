@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Transaction;
-use Exception;
 use Illuminate\Support\Str;
 
 class OrderService
@@ -138,7 +137,6 @@ class OrderService
     public function paid($data)
     {
         $order = $data->order;
-        $user = $data->user; //Admin hoặc học viên
         $transactionData = (object)$data->transaction_data;
 
         $dataUpdate = [
@@ -150,7 +148,7 @@ class OrderService
 
         $order->update($dataUpdate);
 
-        $this->transactionService->create($order, $user, Transaction::TYPE_PAYMENT, Transaction::STATUS_SUCCESS, $transactionData->payment_gateway_code, $transactionData->description);
+        $this->transactionService->create($order, Transaction::TYPE_PAYMENT, $transactionData);
         $this->enrollmentService->create($order);
 
         return $this->response(false, "Đơn hàng #{$order_code} thanh toán thành công", $data);
@@ -159,7 +157,6 @@ class OrderService
     public function refunded($data)
     {
         $order = $data->order;
-        $user = $data->user; //Admin hoặc học viên
         $transactionData = (object)$data->transaction_data;
 
         $dataUpdate = [
@@ -168,7 +165,7 @@ class OrderService
         ];
         $order->update($dataUpdate);
 
-        $this->transactionService->create($order, $user, Transaction::TYPE_REFUND, Transaction::STATUS_SUCCESS, $transactionData->payment_gateway_code, $transactionData->description);
+        $this->transactionService->create($order, Transaction::TYPE_REFUND, $transactionData);
         $this->enrollmentService->refund($order->id);
         if ($order->voucher_code) {
             $this->voucherService->decrementUsage($order->voucher_code);

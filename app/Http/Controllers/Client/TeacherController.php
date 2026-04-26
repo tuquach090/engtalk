@@ -38,7 +38,9 @@ class TeacherController extends Controller
             }
         }
 
-        $teachers = $query->paginate(9);
+        $teachers = $query->withCount('reviews')
+            ->withAvg('reviews', 'rating')
+            ->paginate(9);
 
         $availableCountryCodes = TeacherProfile::query()
             ->whereNotNull('country')
@@ -66,9 +68,18 @@ class TeacherController extends Controller
     {
         $teacher =  Teacher::active()
             ->with('categories', 'profile')
+            ->with(['reviews' => function ($query) {
+                $query->where('rating', 5)
+                      ->whereNotNull('content')
+                      ->where('content', '!=', '')
+                      ->latest();
+            }, 'reviews.student'])
             ->whereHas('profile', function ($query) use ($slug) {
                 $query->where('slug', $slug);
             })->firstOrFail();
+
+        // Lọc lấy 1 đánh giá duy nhất trên mỗi học viên và tối đa 5 đánh giá
+        $teacher->setRelation('reviews', $teacher->reviews->unique('student_id')->take(5));
 
         return view('client.teachers.detail', compact('teacher'));
     }

@@ -2,7 +2,10 @@
 
 @section('title', 'Quản lý Quyền hạn')
 
-
+@section('styles')
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ asset('css/admin/select2-custom.css') }}">
+@endsection
 
 @section('content')
 
@@ -51,10 +54,9 @@
 
                     <div class="flex flex-col md:flex-row gap-2 w-full md:w-auto">
 
-                        <div class="relative w-full md:w-48"> <i
-                                class="fa-solid fa-filter absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <select name="group_name" onchange="this.form.submit()"
-                                class="w-full pl-9 pr-8 py-2.5 bg-gray-50 border border-transparent focus:bg-white focus:border-blue-500 rounded-xl text-sm focus:ring-4 focus:ring-blue-100 outline-none transition-all font-bold text-gray-600 cursor-pointer appearance-none hover:bg-gray-100">
+                        <div class="relative w-full md:w-48">
+                            <select name="group_name"
+                                class="select2 w-full">
                                 <option value="">Tất cả nhóm</option>
                                 @foreach ($groups as $group)
                                     <option value="{{ $group }}"
@@ -63,8 +65,6 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <i
-                                class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
                         </div>
 
                         <div class="flex gap-2 w-full md:w-auto">
@@ -251,8 +251,15 @@
     @endsection
 
     @push('scripts')
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
         <script refer src="{{ asset('js/admin/common.js') }}"></script>
         <script>
+            $(document).ready(function() {
+                $('.select2').select2().on('change', function() {
+                    $(this).closest('form').submit();
+                });
+            });
+
             function permissionManager() {
                 let dataInputForm = {
                     name: "",

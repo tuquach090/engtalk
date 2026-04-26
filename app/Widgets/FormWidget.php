@@ -41,7 +41,7 @@ class FormWidget implements WidgetInterface
 
         // 2. Xử lý các attributes cơ bản
         $method = strtoupper($params['method'] ?? 'POST');
-        $class  = $params['class'] ?? ''; // Mặc định rỗng hoặc class CSS bạn muốn
+        $class  = $params['class'] ?? ''; // Mặc định rỗng hoặc tùy chỉnh class CSS
         $id     = $params['id'] ?? null;
         $enctype = $params['enctype'] ?? null; // Dùng khi upload file: multipart/form-data
 

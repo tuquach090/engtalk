@@ -22,7 +22,7 @@
 
             {{-- 1. Header Mobile --}}
             <div class="flex items-center justify-between px-6 py-5 border-b border-gray-50 bg-white sticky top-0 z-10">
-                <span class="text-2xl font-black text-blue-600 tracking-tighter">EngTalk</span>
+                <span class="text-2xl font-black text-blue-600 tracking-tighter">One2Eng</span>
 
                 {{-- Nút đóng to hơn chút để dễ bấm trên màn hình cảm ứng --}}
                 <button @click="mobileMenuOpen = false"

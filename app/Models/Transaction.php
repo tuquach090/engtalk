@@ -35,9 +35,9 @@ class Transaction extends Model
         return $this->belongsTo(Order::class)->withTrashed();
     }
 
-    public function processedByUser()
+    public function admin()
     {
-        return $this->belongsTo(User::class, 'processed_by');
+        return $this->belongsTo(Admin::class, 'processed_by');
     }
 
     public static function prefixTransactionCode($type)

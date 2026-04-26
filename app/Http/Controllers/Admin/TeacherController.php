@@ -7,10 +7,12 @@ use App\Helpers\SocialMedia;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreTeacherRequest;
 use App\Models\Category;
+use App\Models\Enrollment;
 use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class TeacherController extends Controller
 {
@@ -118,6 +120,10 @@ class TeacherController extends Controller
             'meta_desc',
         ]);
 
+        if (!empty($profileData['avatar'])) {
+            $profileData['avatar'] = Str::replace(rtrim(config('app.url'), '/'), '', $profileData['avatar']);
+        }
+
         $user->profile()->create($profileData);
 
         // 3. Lưu Categories
@@ -127,6 +133,8 @@ class TeacherController extends Controller
 
         return redirect()->route('admin.teachers')->with('success', "Đã thêm giáo viên {$user->name} mới thành công!");
     }
+
+
 
 
     /**
@@ -171,7 +179,9 @@ class TeacherController extends Controller
             'meta_title',
             'meta_desc',
         ]);
-
+        if (!empty($profileData['avatar'])) {
+            $profileData['avatar'] = Str::replace(rtrim(config('app.url'), '/'), '', $profileData['avatar']);
+        }
         $teacher->profile()->updateOrCreate(
             ['user_id' => $teacher->id],
             $profileData

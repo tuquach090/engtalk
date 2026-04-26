@@ -35,6 +35,15 @@
             </button>
         @endcan
     @else
+        {{-- Nút Xem Lịch (Calendar) --}}
+        @can('teachers.calendar')
+            <a href="{{ route('admin.teachers.calendar', $teacher->id) }}"
+                class="group flex items-center justify-center w-8 h-8 bg-orange-50 hover:bg-orange-500 text-orange-600 hover:text-white rounded-lg transition-all duration-300"
+                title="Lịch dạy">
+                <i class="fa-regular fa-calendar-days text-sm transform group-hover:scale-110 transition-transform"></i>
+            </a>
+        @endcan
+
         {{-- Nút Sửa --}}
         @can('teachers.edit')
             <a href="{{ route('admin.teachers.edit', $teacher->id) }}"

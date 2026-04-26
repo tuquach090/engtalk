@@ -1,6 +1,11 @@
 <aside
-    class="fixed inset-0 z-50 bg-white transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 lg:w-72 lg:border-r lg:border-gray-100 lg:shadow-xl flex flex-col"
-    :class="sidebarOpen ? 'translate-x-0 w-full' : '-translate-x-full lg:w-72'" x-cloak>
+    class="fixed inset-0 z-50 bg-white transition-all duration-300 ease-in-out lg:static lg:translate-x-0 lg:border-r lg:border-gray-100 lg:shadow-xl flex flex-col"
+    :class="{
+        'translate-x-0 w-full': sidebarOpen,
+        '-translate-x-full': !sidebarOpen && sidebarCollapsed,
+        '-translate-x-full lg:translate-x-0 lg:w-72': !sidebarOpen && !sidebarCollapsed,
+        'lg:-translate-x-full lg:w-0 lg:overflow-hidden lg:border-0 lg:shadow-none': sidebarCollapsed
+    }" x-cloak>
 
     <div class="h-20 flex items-center justify-between px-6 lg:px-8 border-b border-gray-50 flex-shrink-0">
         <div class="flex items-center gap-3">
@@ -8,7 +13,7 @@
                 <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <a href="{{ route('admin.index') }}" class="text-2xl font-extrabold text-blue-600 tracking-tighter">
-                Eng<span class="text-gray-900">Talk</span>
+                One2<span class="text-gray-900">Eng</span>
             </a>
         </div>
 
@@ -32,12 +37,12 @@
             </a>
         @endcan
 
-        @can('calendar')
-            <a href="{{ route('admin.calendar') }}"
-                class="nav-link {{ request()->routeIs('admin.calendar') ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
+        @can('bookings')
+            <a href="{{ route('admin.bookings') }}"
+                class="nav-link {{ request()->routeIs('admin.bookings') ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
                 <i
                     class="fa-solid fa-calendar-days text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
-                <span class="font-medium">Lịch giảng dạy</span>
+                <span class="font-medium">Quản lý Lớp (Bookings)</span>
             </a>
         @endcan
 
@@ -48,7 +53,7 @@
 
         @can('teachers')
             <a href="{{ route('admin.teachers') }}"
-                class="nav-link {{ request()->routeIs(['admin.teachers', 'admin.teachers.create', 'admin.teachers.edit']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
+                class="nav-link {{ request()->routeIs(['admin.teachers', 'admin.teachers.create', 'admin.teachers.edit', 'admin.teachers.calendar']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
                 <i
                     class="fa-solid fa-chalkboard-user text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
                 <span class="font-medium">Quản lý Giáo viên</span>
@@ -57,7 +62,7 @@
 
         @can('students')
             <a href="{{ route('admin.students') }}"
-                class="nav-link {{ request()->routeIs(['admin.students', 'admin.students.edit']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
+                class="nav-link {{ request()->routeIs(['admin.students', 'admin.students.edit', 'admin.students.detail']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
                 <i class="fa-solid fa-user-group text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
                 <span class="font-medium">Quản lý Học viên</span>
             </a>
@@ -71,37 +76,53 @@
             </a>
         @endcan
 
-        @canany(['orders', 'vouchers'])
-            <p class="px-4 text-[11px] font-extrabold text-gray-400 uppercase tracking-widest mt-8 mb-3">Tài chính & Kinh
-                doanh</p>
+        @canany(['orders', 'transactions', 'vouchers', 'payments'])
+            <p class="px-4 text-[11px] font-extrabold text-gray-400 uppercase tracking-widest mt-8 mb-3">
+                Tài chính & Kinh doanh
+            </p>
+
+            {{-- 1. Đơn hàng (Orders) --}}
             @can('orders')
                 <a href="{{ route('admin.orders') }}"
                     class="nav-link {{ request()->routeIs(['admin.orders', 'admin.orders.detail']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
                     <i
-                        class="fa-solid fa-file-invoice-dollar text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
+                        class="fa-solid fa-cart-shopping text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
                     <span class="font-medium">Đơn hàng (Orders)</span>
                 </a>
             @endcan
 
-            @can('vouchers')
-                <a href="{{ route('admin.vouchers') }}"
-                    class="nav-link {{ request()->routeIs(['admin.vouchers', 'admin.vouchers.create', 'admin.vouchers.edit']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
-                    <i class="fa-solid fa-ticket text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
-                    <span class="font-medium">Mã giảm giá (Vochers)</span>
-                </a>
-            @endcan
-
+            {{-- 2. Giao dịch (Transactions) --}}
             @can('transactions')
                 <a href="{{ route('admin.transactions') }}"
                     class="nav-link {{ request()->routeIs(['admin.transactions', 'admin.transactions.detail']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
                     <i
-                        class="fa-solid fa-money-bill-transfer text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
+                        class="fa-solid fa-money-check-dollar text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
                     <span class="font-medium">Giao dịch (Transactions)</span>
+                </a>
+            @endcan
+
+            {{-- 3. Mã giảm giá (Vouchers) --}}
+            @can('vouchers')
+                <a href="{{ route('admin.vouchers') }}"
+                    class="nav-link {{ request()->routeIs(['admin.vouchers', 'admin.vouchers.create', 'admin.vouchers.edit']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
+                    <i
+                        class="fa-solid fa-ticket-simple text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
+                    <span class="font-medium">Mã giảm giá (Vouchers)</span>
+                </a>
+            @endcan
+
+            {{-- 4. Nhật ký API (Payment Logs) --}}
+            @can('payments')
+                <a href="{{ route('admin.payments') ?? route('admin.payments.index') }}"
+                    class="nav-link {{ request()->routeIs(['admin.payments', 'admin.payments.*']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
+                    <i
+                        class="fa-solid fa-network-wired text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
+                    <span class="font-medium">Nhật ký API (Payment Logs)</span>
                 </a>
             @endcan
         @endcanany
 
-        @canany(['categories', 'pages', 'blogs', 'media'])
+        @canany(['categories', 'pages', 'leads', 'blogs', 'media'])
             <p class="px-4 text-[11px] font-extrabold text-gray-400 uppercase tracking-widest mt-8 mb-3">Nội dung (CMS)</p>
         @endcanany
 
@@ -119,6 +140,14 @@
                 class="nav-link {{ request()->routeIs(['admin.pages', 'admin.pages.create', 'admin.pages.edit']) ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
                 <i class="fa-solid fa-file-lines text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
                 <span class="font-medium">Trang tĩnh (Pages)</span>
+            </a>
+        @endcan
+
+        @can('leads')
+            <a href="{{ route('admin.leads') }}"
+                class="nav-link {{ request()->routeIs('admin.leads') ? 'active' : '' }} flex items-center gap-3 px-4 py-3 text-sm rounded-xl transition-colors hover:bg-gray-50 text-gray-600 group">
+                <i class="fa-solid fa-inbox text-lg w-6 text-center group-hover:text-blue-600 transition-colors"></i>
+                <span class="font-medium">Tiềm năng (Leads)</span>
             </a>
         @endcan
 
@@ -189,13 +218,14 @@
     </nav>
 
     <div class="p-4 border-t border-gray-50 flex-shrink-0">
-        <div class="bg-gray-50 rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:bg-gray-100 transition">
-            <img src="{{ Auth::user()->avatar_url }}" alt="Avatar" class="w-10 h-10 rounded-full shadow-sm">
-            <div class="flex-1 min-w-0">
-                <p class="text-sm font-bold text-gray-900 truncate">{{ Auth::user()->name ?? 'Admin' }}</p>
-                <p class="text-xs text-gray-500 truncate">{{ Auth::user()->email ?? 'admin@engtalk.edu' }}</p>
+        <div class="bg-gray-50 rounded-2xl p-4 flex items-center gap-3 hover:bg-gray-100 transition relative group">
+            <a href="{{ route('admin.profile') }}" class="absolute inset-0 z-0 rounded-2xl"></a>
+            <img src="{{ Auth::guard('admin')->user()->avatar_url }}" alt="Avatar" class="w-10 h-10 rounded-full shadow-sm relative z-10 pointer-events-none group-hover:ring-2 ring-blue-400 transition">
+            <div class="flex-1 min-w-0 relative z-10 pointer-events-none">
+                <p class="text-sm font-bold text-gray-900 truncate group-hover:text-blue-600 transition">{{ Auth::guard('admin')->user()->name ?? 'Admin' }}</p>
+                <p class="text-xs text-gray-500 truncate">{{ Auth::guard('admin')->user()->email ?? 'admin@one2eng.edu' }}</p>
             </div>
-            <form method="POST" action="{{ route('logout') }}">
+            <form method="POST" action="{{ route('logout') }}" class="relative z-10">
                 @csrf
                 <input type="hidden" name="guard" value="admin">
                 <button type="submit" title="Đăng xuất" class="text-gray-400 hover:text-red-500 transition">

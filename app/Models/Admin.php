@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\User;
+use App\Notifications\AdminNewStudentNotification;
 
 class Admin extends User
 {
@@ -16,6 +17,11 @@ class Admin extends User
         static::addGlobalScope('admin', function ($builder) {
             $builder->where('type', 'admin');
         });
+    }
+
+    public function adminProfile()
+    {
+        return $this->hasOne(AdminProfile::class, 'user_id');
     }
 
     public function managedStudents()
@@ -36,6 +42,10 @@ class Admin extends User
 
         if ($targetAdmin) {
             $student->managers()->attach($targetAdmin->id);
+
+            // Gửi thông báo cho Admin mới được gán
+            $targetAdmin->notify(new AdminNewStudentNotification($student));
+
             return $targetAdmin;
         }
 

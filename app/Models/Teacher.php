@@ -24,9 +24,31 @@ class Teacher extends User
         return $this->hasOne(TeacherProfile::class, 'user_id');
     }
 
+    public function evaluations()
+    {
+        return $this->hasMany(Evaluation::class, 'teacher_id');
+    }
+
+    public function students()
+    {
+        return $this->belongsToMany(User::class, 'bookings', 'teacher_id', 'student_id')
+            ->distinct();
+    }
+
     public function categories()
     {
         return $this->morphToMany(Category::class, 'categorizable');
+    }
+
+    public function schedules()
+    {
+        return $this->hasMany(Schedule::class, 'teacher_id');
+    }
+
+
+    public function reviews()
+    {
+        return $this->hasMany(BookingReview::class, 'teacher_id');
     }
 
     public function getCountry($fillable = 'name')

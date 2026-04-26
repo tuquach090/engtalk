@@ -9,12 +9,16 @@
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h2 class="text-2xl font-black text-gray-800">Chi tiết giao dịch</h2>
-                <p class="text-sm text-gray-500">Mã tham chiếu: <span
-                        class="font-mono font-bold text-blue-600">{{ $transaction->transaction_code }}</span></p>
+                <div class="flex items-center gap-2 mt-1">
+                    <p class="text-sm text-gray-500">Mã hệ thống:</p>
+                    <span class="font-mono font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                        {{ $transaction->transaction_code }}
+                    </span>
+                </div>
             </div>
             <a href="{{ url()->previous() }}"
-                class="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-xl hover:bg-gray-50 text-sm font-bold transition">
-                <i class="fa-solid fa-arrow-left mr-1"></i> Quay lại
+                class="px-4 py-2 bg-white border border-gray-200 text-gray-600 rounded-xl hover:bg-gray-50 text-sm font-bold transition flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại
             </a>
         </div>
 
@@ -25,173 +29,173 @@
 
                 {{-- Card 1: Thông tin giao dịch --}}
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-800 mb-4 border-b border-gray-100 pb-2">Thông tin thanh toán</h3>
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-5">
+                        <h3 class="font-bold text-gray-800 text-lg">Thông tin dòng tiền</h3>
+
+                        {{-- Nhãn Loại Giao Dịch --}}
+                        @if ($transaction->type === 'refund' || $transaction->type === \App\Models\Transaction::TYPE_REFUND)
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-bold border border-red-100">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Giao dịch Hoàn tiền (OUT)
+                            </span>
+                        @else
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 text-green-600 text-xs font-bold border border-green-100">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i> Giao dịch Thu tiền (IN)
+                            </span>
+                        @endif
+                    </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {{-- Số tiền --}}
                         <div>
                             <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Số tiền giao dịch</label>
-                            <div class="text-2xl font-black text-gray-800">
-                                {{ number_format($transaction->amount) }} <span
-                                    class="text-sm text-gray-500 font-medium">VNĐ</span>
-                            </div>
+                            @if ($transaction->type === 'refund' || $transaction->type === \App\Models\Transaction::TYPE_REFUND)
+                                <div class="text-3xl font-black text-red-600">
+                                    - {{ number_format($transaction->amount) }} <span
+                                        class="text-base text-red-400 font-medium">VNĐ</span>
+                                </div>
+                            @else
+                                <div class="text-3xl font-black text-green-600">
+                                    + {{ number_format($transaction->amount) }} <span
+                                        class="text-base text-green-400 font-medium">VNĐ</span>
+                                </div>
+                            @endif
                         </div>
 
                         {{-- Phương thức --}}
                         <div>
-                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Phương thức thanh
+                            <label class="block text-xs font-bold text-gray-400 uppercase mb-2">Phương thức thanh
                                 toán</label>
                             <div class="flex items-center gap-2">
                                 <span
-                                    class="flex items-center px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-sm font-bold border border-blue-100">
+                                    class="flex items-center px-3 py-1.5 bg-gray-50 text-gray-700 rounded-lg text-sm font-bold border border-gray-200">
                                     @php
                                         $method = $PaymentClass::getMethodById(
                                             Str::lower($transaction->payment_method),
                                         );
                                     @endphp
                                     @if ($method->icon_type == 'svg')
-                                        <img src="{{ $method->icon }}" class="w-10 min-h-10 me-2" alt="">
+                                        <img src="{{ $method->icon }}" class="w-6 h-6 me-2 object-contain" alt="">
                                     @else
-                                        <i class="{{ $method->icon }}" class="w-30 h-30 me-2"></i>
+                                        <i class="{{ $method->icon }} text-{{ $method->color }}-600 text-lg me-2"></i>
                                     @endif
                                     <span>{{ Str::upper($method->name) }}</span>
-
                                 </span>
                             </div>
                         </div>
 
-                        {{-- Mã giao dịch --}}
-                        <div class="md:col-span-2">
-                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Transaction Code
-                                (App)</label>
-                            <div
-                                class="font-mono text-gray-700 bg-gray-50 p-2 rounded-lg border border-gray-200 inline-block">
-                                {{ $transaction->transaction_code }}
-                            </div>
-                        </div>
-
-                        {{-- Thời gian --}}
+                        {{-- Thời gian tạo --}}
                         <div>
-                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Thời gian tạo</label>
-                            <p class="text-sm font-medium text-gray-700">
-                                <i class="fa-regular fa-clock mr-1"></i>
+                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Thời gian khởi tạo</label>
+                            <p class="text-sm font-bold text-gray-700">
+                                <i class="fa-regular fa-clock mr-1 text-gray-400"></i>
                                 {{ $transaction->created_at->format('H:i:s - d/m/Y') }}
                             </p>
                         </div>
 
-                        <div>
-                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Cập nhật lần cuối</label>
-                            <p class="text-sm font-medium text-gray-700">
-                                {{ $transaction->updated_at->format('H:i:s - d/m/Y') }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Card 2: Dữ liệu Raw (JSON) --}}
-                {{-- Card 2: Dữ liệu Raw (Table View) --}}
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-                        <h3 class="font-bold text-gray-800">Dữ liệu thô (Raw Data)</h3>
-                        <span
-                            class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded border border-blue-100 font-bold">TABLE
-                            VIEW</span>
-                    </div>
-
-                    @if (!empty($transaction->raw_data) && is_array($transaction->raw_data))
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm text-left">
-                                <thead class="bg-gray-50 text-xs text-gray-500 uppercase tracking-wider">
-                                    <tr>
-                                        <th class="px-6 py-3 border-b border-gray-200 font-bold w-1/3">Trường dữ liệu (Key)
-                                        </th>
-                                        <th class="px-6 py-3 border-b border-gray-200 font-bold">Giá trị (Value)</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-gray-100">
-                                    @foreach ($transaction->raw_data as $key => $value)
-                                        <tr class="hover:bg-gray-50 transition duration-150">
-                                            {{-- Cột KEY --}}
-                                            <td class="px-6 py-3 align-top">
-                                                <span
-                                                    class="font-mono text-xs font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded border border-blue-100">
-                                                    {{ $key }}
-                                                </span>
-                                            </td>
-
-                                            {{-- Cột VALUE --}}
-                                            <td class="px-6 py-3 align-top text-gray-700 break-all">
-                                                @if (is_array($value) || is_object($value))
-                                                    {{-- Nếu value là mảng con -> Hiển thị JSON format nhỏ --}}
-                                                    <div class="bg-slate-50 rounded-lg border border-slate-200 p-2">
-                                                        <pre class="text-[10px] font-mono text-slate-600 whitespace-pre-wrap leading-relaxed">{{ json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
-                                                    </div>
-                                                @elseif(is_bool($value))
-                                                    {{-- Nếu là Boolean --}}
-                                                    <span
-                                                        class="px-2 py-0.5 rounded text-[10px] font-bold {{ $value ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
-                                                        {{ $value ? 'TRUE' : 'FALSE' }}
-                                                    </span>
-                                                @elseif(is_null($value))
-                                                    {{-- Nếu là Null --}}
-                                                    <span class="text-gray-400 italic text-xs">null</span>
-                                                @else
-                                                    {{-- String/Number bình thường --}}
-                                                    <span class="font-medium">{{ $value }}</span>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <div class="text-center py-10">
-                            <div
-                                class="inline-flex items-center justify-center w-12 h-12 bg-gray-50 rounded-full mb-3 text-gray-300">
-                                <i class="fa-solid fa-database text-xl"></i>
+                        {{-- Người xử lý (Nếu có) --}}
+                        @if ($transaction->processed_by)
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Người xử lý (Thủ
+                                    công)</label>
+                                <p class="text-sm font-bold text-orange-600 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                    {{ $transaction->admin->name ?? 'Admin #' . $transaction->processed_by }}
+                                </p>
                             </div>
-                            <p class="text-gray-400 italic text-sm">Không có dữ liệu thô (Raw Data)</p>
-                        </div>
-                    @endif
+                        @else
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Hệ thống xử lý</label>
+                                <p class="text-sm font-bold text-gray-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-robot"></i> Tự động (API)
+                                </p>
+                            </div>
+                        @endif
+                    </div>
                 </div>
 
+                {{-- Card 2: Chứng từ đính kèm (Chỉ hiện khi có ảnh) --}}
+                @if ($transaction->proof_image)
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i class="fa-solid fa-paperclip text-blue-500 text-lg"></i>
+                            <h3 class="font-bold text-gray-800">Chứng từ đối soát / Ủy nhiệm chi</h3>
+                        </div>
+
+                        <div class="border border-dashed border-gray-300 rounded-xl p-2 bg-gray-50 flex justify-center">
+                            <a href="{{ asset('storage/' . $transaction->proof_image) }}" target="_blank"
+                                class="block relative group overflow-hidden rounded-lg">
+                                <img src="{{ asset('storage/' . $transaction->proof_image) }}" alt="Chứng từ"
+                                    class="max-h-[400px] w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                                <div
+                                    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <span class="text-white font-bold text-sm flex items-center gap-2"><i
+                                            class="fa-solid fa-magnifying-glass-plus"></i> Xem ảnh gốc</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                @endif
             </div>
 
             {{-- CỘT PHẢI: TRẠNG THÁI & LIÊN KẾT --}}
             <div class="space-y-6">
 
-                {{-- Card 3: Trạng thái --}}
-                {{-- Card 4: Gateway & Lỗi --}}
+                {{-- Card 4: Chi tiết kỹ thuật & Lỗi --}}
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                    <h3 class="font-bold text-gray-800 mb-4 border-b border-gray-100 pb-2">Chi tiết kỹ thuật</h3>
+                    <h3 class="font-bold text-gray-800 mb-4 border-b border-gray-100 pb-2">Chi tiết đối soát</h3>
 
-                    <div class="space-y-4">
+                    <div class="space-y-5">
+                        {{-- Trạng thái --}}
                         <div>
-                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Trạng thái</label>
-                            <div
-                                class="font-mono text-sm font-bold text-slate-600 break-all bg-slate-50 p-2 rounded border border-slate-200">
-                                {{ $transaction->status }}
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Gateway Code</label>
-                            @if ($transaction->payment_gateway_code)
+                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1.5">Kết quả giao dịch</label>
+                            @if ($transaction->status === 'SUCCESS' || $transaction->status === \App\Models\Transaction::STATUS_SUCCESS)
                                 <div
-                                    class="font-mono text-sm font-bold text-slate-600 break-all bg-slate-50 p-2 rounded border border-slate-200">
-                                    {{ $transaction->payment_gateway_code }}
+                                    class="inline-flex items-center gap-2 font-mono text-sm font-bold text-green-700 bg-green-50 px-3 py-2 rounded-lg border border-green-200 w-full">
+                                    <i class="fa-solid fa-circle-check"></i> THÀNH CÔNG (SUCCESS)
                                 </div>
                             @else
-                                <span class="text-sm text-gray-400 italic">Trống</span>
+                                <div
+                                    class="inline-flex items-center gap-2 font-mono text-sm font-bold text-red-700 bg-red-50 px-3 py-2 rounded-lg border border-red-200 w-full">
+                                    <i class="fa-solid fa-circle-xmark"></i> {{ $transaction->status }}
+                                </div>
                             @endif
                         </div>
 
-                        @if ($transaction->message)
-                            <div class="bg-red-50 border border-red-100 p-3 rounded-xl">
-                                <label class="block text-xs font-bold text-red-400 uppercase mb-1">
-                                    <i class="fa-solid fa-triangle-exclamation mr-1"></i> Thông báo lỗi
+                        {{-- Gateway Code --}}
+                        <div>
+                            <label class="block text-xs font-bold text-gray-400 uppercase mb-1.5">Mã đối soát (Gateway
+                                Code)</label>
+                            @if ($transaction->payment_gateway_code)
+                                <div
+                                    class="font-mono text-sm font-bold text-slate-700 break-all bg-slate-100 p-2.5 rounded-lg border border-slate-200 select-all">
+                                    {{ $transaction->payment_gateway_code }}
+                                </div>
+                            @else
+                                <span class="text-sm text-gray-400 italic">Không có mã đối soát</span>
+                            @endif
+                        </div>
+
+                        {{-- Ghi chú / Description --}}
+                        @if ($transaction->description)
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 uppercase mb-1.5">Ghi chú / Lý
+                                    do</label>
+                                <div
+                                    class="text-sm text-gray-700 bg-yellow-50 p-3 rounded-lg border border-yellow-100 italic">
+                                    {{ $transaction->description }}
+                                </div>
+                            </div>
+                        @endif
+
+                        {{-- Message (Lỗi) --}}
+                        @if ($transaction->message && $transaction->status !== 'SUCCESS')
+                            <div class="bg-red-50 border border-red-200 p-3 rounded-lg mt-4">
+                                <label class="block text-xs font-bold text-red-500 uppercase mb-1">
+                                    <i class="fa-solid fa-bug mr-1"></i> Thông báo từ cổng thanh toán
                                 </label>
-                                <p class="text-sm text-red-700 font-medium break-words">
+                                <p class="text-sm text-red-700 font-bold break-words">
                                     {{ $transaction->message }}
                                 </p>
                             </div>
@@ -204,44 +208,51 @@
                     <h3 class="font-bold text-gray-800 mb-4 border-b border-gray-100 pb-2">Đơn hàng liên kết</h3>
 
                     @if ($transaction->order)
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
-                                <i class="fa-solid fa-box-open"></i>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shadow-sm">
+                                <i class="fa-solid fa-cart-shopping"></i>
                             </div>
                             <div>
-                                <p class="text-xs text-gray-500 font-bold uppercase">Mã đơn hàng</p>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Mã đơn hàng</p>
                                 <span
                                     @can('orders.detail')
                                     onclick="window.location='{{ route('admin.orders.detail', $transaction->order_id) }}'"
-                                @endcan
-                                    class="text-blue-600 font-bold hover:underline cursor-pointer">
+                                    @endcan
+                                    class="text-blue-600 font-black text-lg hover:underline cursor-pointer transition">
                                     {{ $transaction->order->order_code ?? '#' . $transaction->order_id }}
                                 </span>
                             </div>
                         </div>
 
                         {{-- Hiển thị nhanh thông tin đơn hàng --}}
-                        <div class="space-y-2 pt-2 border-t border-gray-100">
+                        <div class="space-y-3 pt-3 border-t border-gray-100">
                             <div class="flex justify-between text-sm">
                                 <span class="text-gray-500">Khách hàng:</span>
-                                <span class="font-medium">{{ $transaction->order->user_name ?? 'N/A' }}</span>
+                                <span class="font-bold text-gray-800">{{ $transaction->order->user_name ?? 'N/A' }}</span>
                             </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gray-500">Tổng đơn:</span>
+                            <div class="flex justify-between text-sm items-center">
+                                <span class="text-gray-500">Tổng giá trị đơn:</span>
                                 <span
-                                    class="font-medium">{{ number_format($transaction->order->total_amount ?? 0) }}đ</span>
+                                    class="font-black text-blue-600 bg-blue-50 px-2 py-1 rounded">{{ number_format($transaction->order->total_amount ?? 0) }}đ</span>
                             </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gray-500">Trạng thái đơn:</span>
-                                <span class="font-bold uppercase text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-600">
+                            <div class="flex justify-between text-sm items-center">
+                                <span class="text-gray-500">Trạng thái hiện tại:</span>
+                                <span
+                                    class="font-bold uppercase text-[10px] tracking-wider px-2 py-1 rounded bg-gray-100 text-gray-700 border border-gray-200">
                                     {{ $transaction->order->status ?? 'N/A' }}
                                 </span>
                             </div>
                         </div>
                     @else
-                        <div class="text-center py-4 bg-gray-50 rounded-xl border border-dashed border-gray-200">
-                            <p class="text-gray-400 text-sm">Không tìm thấy đơn hàng</p>
-                            <p class="text-[10px] text-gray-400">(Có thể đã bị xóa vĩnh viễn)</p>
+                        <div class="text-center py-6 bg-gray-50 rounded-xl border border-dashed border-gray-200">
+                            <div
+                                class="w-10 h-10 bg-white rounded-full flex items-center justify-center mx-auto mb-2 text-gray-300 shadow-sm">
+                                <i class="fa-solid fa-link-slash"></i>
+                            </div>
+                            <p class="text-gray-500 text-sm font-bold">Không tìm thấy đơn hàng</p>
+                            <p class="text-[10px] text-gray-400 mt-1">(Đơn hàng có thể đã bị xóa vĩnh viễn khỏi hệ thống)
+                            </p>
                         </div>
                     @endif
                 </div>

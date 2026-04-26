@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Dashboard') - EngTalk</title>
+    <title>@yield('title', 'Admin Dashboard') - One2Eng</title>
 
     {{-- Favicon --}}
-    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
-    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'engtalk-favicon.ico')) }}" type="image/x-icon">
+    <link rel="icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,11 +25,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     <link rel="stylesheet" href="{{ asset('css/admin/common.css') }}">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
     @yield('styles')
 
 </head>
 
-<body class="text-gray-800 antialiased h-screen overflow-hidden flex flex-col lg:flex-row" x-data="{ sidebarOpen: false, ...confirmModal() }">
+<body class="text-gray-800 antialiased h-screen overflow-hidden flex flex-col lg:flex-row" x-data="{ sidebarOpen: false, sidebarCollapsed: false, notifyOpen: false, ...confirmModal() }">
 
     <!-- 1. LOADING OVERLAY -->
     <div id="page-loader">
@@ -42,7 +45,7 @@
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
                     <div class="text-xl font-extrabold text-blue-600 tracking-tighter">
-                        Eng<span class="text-gray-900">Talk</span>
+                        One2<span class="text-gray-900">Eng</span>
                     </div>
                 </div>
             </div>
@@ -50,18 +53,49 @@
     </div>
 
     <!-- MOBILE HEADER (Visible on Mobile Only) -->
-    <header class="lg:hidden flex justify-between items-center bg-white p-4 shadow-sm z-20 relative">
+    <header class="lg:hidden flex justify-between items-center bg-white px-4 py-3 shadow-sm z-40 relative">
         <div class="flex items-center gap-2">
             <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white text-sm shadow-lg">
                 <i class="fa-solid fa-graduation-cap"></i>
             </div>
             <a href="{{ route('admin.index') }}" class="text-xl font-extrabold text-blue-600 tracking-tighter">
-                Eng<span class="text-gray-900">Talk</span>
+                One2<span class="text-gray-900">Eng</span>
             </a>
         </div>
-        <button @click="sidebarOpen = true" class="text-gray-600 focus:outline-none p-2 rounded-lg hover:bg-gray-100">
-            <i class="fa-solid fa-bars text-2xl"></i>
-        </button>
+
+        <!-- Mobile Quick Actions -->
+        <div class="flex items-center gap-1">
+            <!-- Xem trang chủ -->
+            <a href="{{ url('/') }}" target="_blank"
+                class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-gray-100 hover:text-blue-600 transition">
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+            </a>
+
+            <!-- Phòng chat -->
+            <a href="{{ route('admin.chat') }}" target="_blank"
+                class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-blue-50 hover:text-blue-600 transition">
+                <i class="fa-solid fa-comments text-sm"></i>
+            </a>
+
+            <!-- Notification Bell (Mobile) -->
+            @php
+                $mobileUnread = auth('admin')->user() ? auth('admin')->user()->unreadNotifications()->count() : 0;
+            @endphp
+            <button @click="notifyOpen = true"
+                class="relative w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-gray-100 hover:text-blue-600 transition">
+                <i class="fa-solid fa-bell text-sm"></i>
+                @if ($mobileUnread > 0)
+                    <span class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white">
+                        {{ $mobileUnread > 9 ? '9+' : $mobileUnread }}
+                    </span>
+                @endif
+            </button>
+
+            <!-- Sidebar Toggle -->
+            <button @click="sidebarOpen = true" class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-600 hover:bg-gray-100 transition ml-1">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
     </header>
 
     <!-- SIDEBAR WRAPPER -->
@@ -73,7 +107,16 @@
 
         <!-- HEADER (Desktop Only) -->
         <header
-            class="h-20 bg-white border-b border-gray-100 hidden lg:flex items-center justify-end px-8 z-10 flex-shrink-0 gap-4">
+            class="h-20 bg-white border-b border-gray-100 hidden lg:flex items-center justify-between px-8 z-40 flex-shrink-0 gap-4">
+
+            <!-- Sidebar Toggle Button (Desktop) -->
+            <button @click="sidebarCollapsed = !sidebarCollapsed"
+                class="flex items-center justify-center w-10 h-10 rounded-xl bg-gray-50 text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-all"
+                :title="sidebarCollapsed ? 'Mở sidebar' : 'Thu gọn sidebar'">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-4">
 
             <!-- Home Button -->
             <a href="{{ url('/') }}" target="_blank"
@@ -82,84 +125,27 @@
                 <span>Xem trang chủ</span>
             </a>
 
-            <!-- Notification Dropdown -->
-            <div class="relative" x-data="{ open: false }">
-                <button @click="open = !open"
-                    class="w-10 h-10 rounded-xl bg-white border border-gray-100 text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition flex items-center justify-center relative">
-                    <i class="fa-regular fa-bell"></i>
-                    <!-- Red Dot Indicator -->
-                    <span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
-                </button>
+            <!-- Chat Room Button -->
+            <a href="{{ route('admin.chat') }}" target="_blank"
+                class="flex items-center gap-2 px-4 py-2.5 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition font-bold text-sm group">
+                <i class="fa-solid fa-comments text-blue-400 group-hover:text-white"></i>
+                <span>Phòng chat</span>
+            </a>
 
-                <!-- Dropdown Menu -->
-                <div x-show="open" @click.away="open = false" x-transition:enter="transition ease-out duration-200"
-                    x-transition:enter-start="opacity-0 translate-y-2"
-                    x-transition:enter-end="opacity-100 translate-y-0"
-                    x-transition:leave="transition ease-in duration-150"
-                    x-transition:leave-start="opacity-100 translate-y-0"
-                    x-transition:leave-end="opacity-0 translate-y-2"
-                    class="absolute right-0 mt-3 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden"
-                    style="display: none;">
-
-                    <!-- Header -->
-                    <div class="px-4 py-3 border-b border-gray-50 flex justify-between items-center bg-gray-50/50">
-                        <h3 class="text-sm font-bold text-gray-800">Thông báo</h3>
-                        <button class="text-[10px] text-blue-600 font-bold hover:underline">Đánh dấu đã đọc</button>
-                    </div>
-
-                    <!-- List -->
-                    <div class="max-h-80 overflow-y-auto custom-scrollbar">
-                        <!-- Item 1 (Unread) -->
-                        <a href="#"
-                            class="block px-4 py-3 hover:bg-gray-50 transition border-b border-gray-50 bg-blue-50/30">
-                            <div class="flex gap-3">
-                                <div
-                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-user-plus"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-800 font-medium">Học viên mới đăng ký: <span
-                                            class="font-bold">Nguyễn Văn A</span></p>
-                                    <p class="text-[10px] text-gray-400 mt-1">2 phút trước</p>
-                                </div>
-                            </div>
-                        </a>
-
-                        <!-- Item 2 -->
-                        <a href="#" class="block px-4 py-3 hover:bg-gray-50 transition border-b border-gray-50">
-                            <div class="flex gap-3">
-                                <div
-                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-sack-dollar"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-800 font-medium">Thanh toán thành công #ORD-2025</p>
-                                    <p class="text-[10px] text-gray-400 mt-1">1 giờ trước</p>
-                                </div>
-                            </div>
-                        </a>
-
-                        <!-- Item 3 -->
-                        <a href="#" class="block px-4 py-3 hover:bg-gray-50 transition">
-                            <div class="flex gap-3">
-                                <div
-                                    class="flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-triangle-exclamation"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-800 font-medium">Cảnh báo hệ thống: Server load cao</p>
-                                    <p class="text-[10px] text-gray-400 mt-1">5 giờ trước</p>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Footer -->
-                    <a href="#"
-                        class="block py-2 text-center text-xs font-bold text-gray-500 hover:bg-gray-50 hover:text-blue-600 transition border-t border-gray-100">
-                        Xem tất cả thông báo
-                    </a>
-                </div>
+            <!-- Notification Bell (Desktop) -->
+            @php
+                $desktopUnread = auth('admin')->user() ? auth('admin')->user()->unreadNotifications()->count() : 0;
+            @endphp
+            <button @click="notifyOpen = true"
+                class="relative p-2 text-gray-500 hover:text-blue-600 transition-colors">
+                <i class="fa-solid fa-bell text-xl"></i>
+                @if ($desktopUnread > 0)
+                    <span
+                        class="absolute top-1.5 right-1.5 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                        {{ $desktopUnread > 9 ? '9+' : $desktopUnread }}
+                    </span>
+                @endif
+            </button>
             </div>
         </header>
 
@@ -168,57 +154,19 @@
             @yield('content')
 
             <footer class="mt-12 mb-4 text-center text-xs text-gray-400 font-medium">
-                &copy; 2025 EngTalk Education. All rights reserved.
+                &copy; 2025 One2Eng Education. All rights reserved.
             </footer>
         </main>
 
     </div>
 
 
+    {{-- ADMIN NOTIFICATION SIDEBAR (OFF-CANVAS) --}}
+    @include('layouts.partials.notifications.admin_sidebar')
+
     @include('layouts.partials.alerts.admin-toast')
     {{-- GLOBAL MODAL COFIRM (DELETE...) --}}
-    <div x-show="isConfirmOpen" class="fixed inset-0 z-[100] flex items-center justify-center px-4" x-cloak>
-
-        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" @click="closeConfirm()" x-show="isConfirmOpen"
-            x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200"
-            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
-        </div>
-
-        <div class="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-2xl relative z-10 text-center"
-            x-show="isConfirmOpen" x-transition:enter="transition ease-out duration-300"
-            x-transition:enter-start="opacity-0 scale-95 md:translate-y-10"
-            x-transition:enter-end="opacity-100 scale-100 md:translate-y-0"
-            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100"
-            x-transition:leave-end="opacity-0 scale-95 md:translate-y-10">
-
-            <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm border transition-colors duration-300"
-                :class="confirmConfig.colorClass">
-                <i class="fa-solid" :class="confirmConfig.icon"></i>
-            </div>
-
-            <h3 class="text-xl font-black text-gray-900 mb-2" x-text="confirmConfig.title"></h3>
-
-            <p class="text-sm text-gray-500 mb-6" x-html="confirmConfig.message"></p>
-
-            <div class="flex gap-3 justify-center">
-                <button @click="closeConfirm()"
-                    class="px-5 py-2.5 bg-gray-100 text-gray-600 font-bold rounded-xl hover:bg-gray-200 transition">
-                    Hủy bỏ
-                </button>
-
-                <form :action="confirmConfig.action" method="POST">
-                    @csrf
-                    <input type="hidden" name="_method" :value="confirmConfig.method">
-
-                    <button type="submit"
-                        class="px-5 py-2.5 text-white font-bold rounded-xl shadow-lg transition active:scale-95"
-                        :class="confirmConfig.btnClass" x-text="confirmConfig.buttonText">
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
+    @include('layouts.partials.modals.confirm-modal')
 
     <!-- Loading Script -->
     <script>
@@ -260,8 +208,7 @@
     </script>
     <script src="{{ asset('js/admin/confirm-modal.js') }}"></script>
     @stack('scripts')
-    <!-- Alpine.js (Thêm defer) -->
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Alpine.js is loaded by Livewire -->
 
 </body>
 

@@ -100,7 +100,7 @@
             <div>
                 <label class="block mb-2 text-sm font-bold text-gray-700">Ngày sinh</label>
                 <input name="date_of_birth" type="date"
-                    value="{{ old('date_of_birth', $user->studentProfile->date_of_birth ?? '') }}"
+                    value="{{ old('date_of_birth', $user->studentProfile->date_of_birth?->format('Y-m-d') ?? '') }}"
                     class="w-full px-5 py-3.5 bg-gray-50 border border-gray-100 rounded-2xl focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-50 transition-all text-gray-800 font-medium">
                 <x-input-error class="mt-2" :messages="$errors->get('date_of_birth')" />
             </div>

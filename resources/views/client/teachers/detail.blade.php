@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', $teacher->profile->meta_title ?? "Hồ sơ Giáo viên | {{ $teacher->name }} - EngTalk")
-@section('meta_desc', $teacher->profile->meta_desc ?? "Hồ sơ Giáo viên | {{ $teacher->name }} - EngTalk")
+@section('title', $teacher->profile->meta_title ?? "Hồ sơ Giáo viên | {{ $teacher->name }} - One2Eng")
+@section('meta_desc', $teacher->profile->meta_desc ?? "Hồ sơ Giáo viên | {{ $teacher->name }} - One2Eng")
 
 
 @section('styles')
@@ -98,27 +98,35 @@
                     </div>
                 </section>
 
+                @if($teacher->reviews->isNotEmpty())
                 <section>
                     <h2 class="text-2xl font-bold mb-6">{{ __('client.teacher_profile.reviews') }}</h2>
                     <div class="space-y-6">
-                        @for ($i = 1; $i <= 2; $i++)
+                        @foreach ($teacher->reviews as $review)
                             <div class="bg-white p-6 rounded-2xl border">
                                 <div class="flex items-center gap-4 mb-4">
-                                    <img src="https://i.pravatar.cc/150?u={{ $i }}"
-                                        class="w-12 h-12 rounded-full">
+                                    <img src="{{ $review->student->avatar_url ?? 'https://ui-avatars.com/api/?name='.urlencode($review->student->name ?? 'User').'&background=random' }}"
+                                        class="w-12 h-12 rounded-full shadow-sm">
                                     <div>
-                                        <h4 class="font-bold text-gray-900 text-sm">Minh Anh</h4>
-                                        <span class="text-yellow-400 text-xs">★★★★★</span>
+                                        <h4 class="font-bold text-gray-900 text-sm">{{ $review->student->name ?? 'Học viên' }}</h4>
+                                        <span class="text-yellow-400 text-xs">
+                                            @for($i = 1; $i <= 5; $i++)
+                                                @if($i <= $review->rating)
+                                                    ★
+                                                @else
+                                                    ☆
+                                                @endif
+                                            @endfor
+                                        </span>
                                     </div>
-                                    <span class="ml-auto text-xs text-gray-400 italic">2 tuần trước</span>
+                                    <span class="ml-auto text-xs text-gray-400 italic">{{ $review->created_at->diffForHumans() }}</span>
                                 </div>
-                                <p class="text-gray-600 text-sm">"Thầy James dạy cực kỳ nhiệt tình và sửa lỗi phát âm rất
-                                    kỹ. Sau 3 tháng học cùng thầy, mình đã tự tin hơn rất nhiều khi nói chuyện với đối tác
-                                    nước ngoài."</p>
+                                <p class="text-gray-600 text-sm">"{{ $review->content }}"</p>
                             </div>
-                        @endfor
+                        @endforeach
                     </div>
                 </section>
+                @endif
 
 
             </div>

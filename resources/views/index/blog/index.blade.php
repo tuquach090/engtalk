@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Blog & News | EngTalk')
+@section('title', 'Blog & News | One2Eng')
 
 
 @section('content')
@@ -22,7 +22,7 @@
                         bật</span>
                 </div>
                 <div class="flex items-center gap-3 mb-3 text-sm text-gray-500 font-medium">
-                    <span class="text-blue-600 font-bold uppercase">Sự kiện EngTalk</span>
+                    <span class="text-blue-600 font-bold uppercase">Sự kiện One2Eng</span>
                     <span>•</span>
                     <span>24/12/2025</span>
                 </div>
@@ -32,7 +32,7 @@
                         tiếp thu ngôn ngữ</a>
                 </h2>
                 <p class="text-gray-600 text-base md:text-lg leading-relaxed line-clamp-3">
-                    EngTalk chính thức đưa vào hoạt động "Campus Xanh" tại trung tâm thành phố. Với thiết kế mở và hơn 200
+                    One2Eng chính thức đưa vào hoạt động "Campus Xanh" tại trung tâm thành phố. Với thiết kế mở và hơn 200
                     loại cây xanh, đây được kỳ vọng là không gian lý tưởng giúp học viên giải tỏa căng thẳng và tự tin giao
                     tiếp...
                 </p>
@@ -86,7 +86,7 @@
                     <div class="text-xs text-blue-600 font-bold mb-1 uppercase">Tin tức</div>
                     <h4
                         class="font-bold text-base leading-snug text-gray-900 group-hover:text-blue-600 transition line-clamp-2">
-                        Giám đốc EngTalk được vinh danh Top 10 Lãnh đạo giáo dục tiêu biểu 2024
+                        Giám đốc One2Eng được vinh danh Top 10 Lãnh đạo giáo dục tiêu biểu 2024
                     </h4>
                 </div>
                 <div class="group cursor-pointer">
@@ -140,7 +140,7 @@
                                 phương pháp đúng đắn. Hãy cùng khám phá lộ trình tối ưu hóa thời gian...
                             </p>
                             <div class="text-xs text-gray-400 font-bold uppercase tracking-wider">
-                                Bởi Admin EngTalk — 20/12/2025
+                                Bởi Admin One2Eng — 20/12/2025
                             </div>
                         </div>
                     </article>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 {{-- 1. Sửa Title động trên tab trình duyệt --}}
-@section('title', isset($currentCategory) ? $currentCategory->name . ' | EngTalk' : 'Blog & News | EngTalk')
+@section('title', isset($currentCategory) ? $currentCategory->name . ' | One2Eng' : 'Blog & News | One2Eng')
 
 @section('content')
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">

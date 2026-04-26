@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Quên mật khẩu - EngTalk')
+@section('title', 'Quên mật khẩu - One2Eng')
 
 @section('content')
     <div
@@ -25,7 +25,7 @@
                     Quên mật khẩu?
                 </h2>
                 <p class="text-sm text-gray-500 px-4 leading-relaxed">
-                    Đừng lo lắng! Chỉ cần nhập email đăng ký của bạn, EngTalk sẽ gửi hướng dẫn khôi phục mật khẩu ngay.
+                    Đừng lo lắng! Chỉ cần nhập email đăng ký của bạn, One2Eng sẽ gửi hướng dẫn khôi phục mật khẩu ngay.
                 </p>
             </div>
 

@@ -15,7 +15,7 @@ class VnpayService implements PaymentInterface
 {
 
     /**
-     * Helper response chuẩn (như bạn yêu cầu)
+     * Helper response được chuẩn hóa
      */
     protected function response(bool $error, string $message, $data = [])
     {
@@ -150,7 +150,7 @@ class VnpayService implements PaymentInterface
             default => Order::STATUS_FAILED
         };
 
-        $message = $this->getErrorMessage($responseCode); // Hàm lấy message báo lỗi của bạn
+        $message = $this->getErrorMessage($responseCode); // Lấy thông điệp báo lỗi từ mã lỗi hệ thống
 
         // 6. Hoàn thiện dữ liệu trả về cho Factory xử lý
         $dataRes['data_payment_log']['order_id'] = $order->id;
@@ -209,7 +209,7 @@ class VnpayService implements PaymentInterface
 
         // --- QUAN TRỌNG: Lấy thời gian thanh toán gốc ---
         // VNPAY bắt buộc truyền vnp_TransactionDate (Là giá trị vnp_PayDate trả về lúc IPN).
-        // Nếu DB của bạn lưu lúc tạo payment log, bạn lấy ra. Ở đây tạm dùng created_at format chuẩn của VNPAY.
+        // Ưu tiên thời gian khởi tạo giao dịch từ DB nếu có, ngoài ra tạm dùng format chuẩn của VNPAY.
         $vnpTransactionDate = $paymentTransaction->created_at->format('YmdHis');
 
         // 3. CHUẨN BỊ DỮ LIỆU ĐỂ HASH VÀ GỬI

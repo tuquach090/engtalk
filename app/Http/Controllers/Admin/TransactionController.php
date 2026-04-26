@@ -11,8 +11,9 @@ class TransactionController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Transaction::with('order');
+        $query = Transaction::with('order', 'admin');
         $PaymentClass = Payment::class;
+        $TrasactionClass = Transaction::class;
         $methods = Payment::methods();
 
         if ($request->filled('keyword')) {
@@ -27,6 +28,12 @@ class TransactionController extends Controller
                     });
             });
         }
+        if ($request->filled('type')) {
+            $query->where('type', $request->input('type'));
+        }
+        if ($request->filled('status')) {
+            $query->where('status', $request->input('status'));
+        }
 
         if ($request->filled('payment_method')) {
             $query->where('payment_method', 'like', "%{$request->input('payment_method')}%");
@@ -34,10 +41,8 @@ class TransactionController extends Controller
 
         $transactions = $query->latest()->paginate(12)->withQueryString();
 
-        $totalIncome = Transaction::totalIncome();
 
-
-        return view('admin.transactions.index', compact('transactions', 'PaymentClass', 'methods', 'totalIncome'));
+        return view('admin.transactions.index', compact('transactions', 'PaymentClass', 'methods', 'TrasactionClass'));
     }
 
     public function detail(Transaction $transaction)

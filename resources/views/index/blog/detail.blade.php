@@ -60,7 +60,7 @@
                 <span class="mx-2">/</span>
                 <a href="/blog" class="hover:text-blue-600">Tin tức</a>
                 <span class="mx-2">/</span>
-                <span class="text-gray-900 truncate">Khai trương không gian xanh EngTalk</span>
+                <span class="text-gray-900 truncate">Khai trương không gian xanh One2Eng</span>
             </nav>
         </div>
 
@@ -72,9 +72,9 @@
                     <header class="mb-8">
                         <span
                             class="text-blue-600 font-bold text-sm uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full">Sự
-                            kiện EngTalk</span>
+                            kiện One2Eng</span>
                         <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 mt-4 mb-6 leading-tight">
-                            EngTalk chính thức khai trương "Campus Xanh" - Đột phá mới trong không gian giáo dục 4.0
+                            One2Eng chính thức khai trương "Campus Xanh" - Đột phá mới trong không gian giáo dục 4.0
                         </h1>
 
                         <div class="flex items-center gap-4 border-b border-gray-100 pb-8">
@@ -105,19 +105,19 @@
                         <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200"
                             class="w-full h-auto object-cover" alt="Featured Image">
                         <p class="text-center text-sm text-gray-500 mt-2 italic">Không gian học tập mở tại cơ sở mới của
-                            EngTalk</p>
+                            One2Eng</p>
                     </div>
 
                     <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
                         <p class="text-xl font-medium text-gray-900 mb-6">
                             <span class="text-6xl float-left mr-3 mt-[-10px] font-black text-blue-600">T</span>
-                            ráii ngược với áp lực của cuộc sống đô thị ồn ào, khuôn viên mới của EngTalk được thiết kế như
+                            ráii ngược với áp lực của cuộc sống đô thị ồn ào, khuôn viên mới của One2Eng được thiết kế như
                             một "khu rừng thu nhỏ" giữa lòng thành phố, mang lại trải nghiệm học tập hoàn toàn khác biệt.
                         </p>
 
                         <p class="mb-6">
                             Theo nghiên cứu từ Đại học Harvard, không gian xanh có khả năng tăng cường sự tập trung lên đến
-                            30% và giảm mức độ cortisol (hormone gây căng thẳng) đáng kể. Hiểu được điều này, EngTalk đã đầu
+                            30% và giảm mức độ cortisol (hormone gây căng thẳng) đáng kể. Hiểu được điều này, One2Eng đã đầu
                             tư hơn 5 tỷ đồng để cải tạo hệ thống cơ sở vật chất, đưa thiên nhiên vào từng lớp học.
                         </p>
 
@@ -134,7 +134,7 @@
                             "Mục tiêu của chúng tôi không chỉ là dạy tiếng Anh, mà là tạo ra một môi trường nơi học viên cảm
                             thấy hạnh phúc khi đến lớp. Khi tâm trí thư thái, ngôn ngữ sẽ đi vào tiềm thức một cách tự
                             nhiên."
-                            <footer class="mt-2 text-sm font-bold not-italic text-blue-600">— Ông Nguyễn Văn A, CEO EngTalk
+                            <footer class="mt-2 text-sm font-bold not-italic text-blue-600">— Ông Nguyễn Văn A, CEO One2Eng
                             </footer>
                         </blockquote>
 
@@ -156,14 +156,14 @@
                             <span class="w-1 h-8 bg-blue-600 block"></span>
                             3. Ưu đãi dịp khai trương
                         </h2>
-                        <p class="mb-6">Nhân dịp đặc biệt này, EngTalk dành tặng 100 suất học bổng trải nghiệm Campus Xanh
+                        <p class="mb-6">Nhân dịp đặc biệt này, One2Eng dành tặng 100 suất học bổng trải nghiệm Campus Xanh
                             trị giá 2.000.000đ cho những học viên đăng ký sớm nhất trong tháng này.</p>
                     </div>
 
                     <div class="flex flex-wrap gap-2 mt-12 pt-8 border-t border-gray-100">
                         <span class="text-sm font-bold text-gray-500 mr-2">Tags:</span>
                         <a href="#"
-                            class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-blue-600 hover:text-white transition">EngTalk
+                            class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-blue-600 hover:text-white transition">One2Eng
                             Event</a>
                         <a href="#"
                             class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-blue-600 hover:text-white transition">Học

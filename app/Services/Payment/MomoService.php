@@ -36,7 +36,7 @@ class MomoService implements PaymentInterface
 
     public function create($order)
     {
-        // 1. Config (Giữ nguyên env theo yêu cầu của bạn)
+        // 1. Nạp cấu hình từ biến môi trường
         $endpoint    = env('MOMO_ENDPOINT') . "create";
         $partnerCode = env('MOMO_PARTNER_CODE');
         $accessKey   = env('MOMO_ACCESS_KEY');
@@ -79,7 +79,7 @@ class MomoService implements PaymentInterface
 
         // 6. Đóng gói body gửi đi
         $data = $rawParams;
-        $data['partnerName'] = "EngTalk Education";
+        $data['partnerName'] = "One2Eng Education";
         $data['storeId']     = "MomoTestStore";
         $data['lang']        = 'vi';
         $data['signature']   = $signature;
@@ -115,7 +115,7 @@ class MomoService implements PaymentInterface
     public function refund($order, $user)
     {
         // 1. CONFIGURATION (Lấy trực tiếp từ ENV)
-        // Lưu ý: Đảm bảo file .env của bạn đã có đủ các key này
+        // Lưu ý: Đảm bảo tệp .env đã được cấu hình đủ các biến môi trường cần thiết
         $endpoint    = env('MOMO_ENDPOINT') . "refund";
         $partnerCode = env('MOMO_PARTNER_CODE');
         $accessKey   = env('MOMO_ACCESS_KEY');
@@ -218,6 +218,7 @@ class MomoService implements PaymentInterface
                         'payment_gateway_code' => $transId,
                         'amount'               => $jsonResult['amount'] ?? 0,
                         'description'          => $momoMessage,
+
                     ]
                 ];
 
