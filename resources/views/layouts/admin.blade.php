@@ -11,8 +11,6 @@
     <link rel="icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
     <link rel="shortcut icon" href="{{ asset(env('APP_FAVICON', 'one2eng-favicon.ico')) }}" type="image/x-icon">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Font Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
@@ -85,14 +83,16 @@
                 class="relative w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-gray-100 hover:text-blue-600 transition">
                 <i class="fa-solid fa-bell text-sm"></i>
                 @if ($mobileUnread > 0)
-                    <span class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white">
+                    <span
+                        class="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center border-2 border-white">
                         {{ $mobileUnread > 9 ? '9+' : $mobileUnread }}
                     </span>
                 @endif
             </button>
 
             <!-- Sidebar Toggle -->
-            <button @click="sidebarOpen = true" class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-600 hover:bg-gray-100 transition ml-1">
+            <button @click="sidebarOpen = true"
+                class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-600 hover:bg-gray-100 transition ml-1">
                 <i class="fa-solid fa-bars text-lg"></i>
             </button>
         </div>
@@ -118,34 +118,34 @@
 
             <div class="flex items-center gap-4">
 
-            <!-- Home Button -->
-            <a href="{{ url('/') }}" target="_blank"
-                class="flex items-center gap-2 px-4 py-2.5 bg-gray-50 text-gray-600 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition font-bold text-sm group">
-                <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 group-hover:text-blue-600"></i>
-                <span>Xem trang chủ</span>
-            </a>
+                <!-- Home Button -->
+                <a href="{{ url('/') }}" target="_blank"
+                    class="flex items-center gap-2 px-4 py-2.5 bg-gray-50 text-gray-600 rounded-xl hover:bg-blue-50 hover:text-blue-600 transition font-bold text-sm group">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 group-hover:text-blue-600"></i>
+                    <span>Xem trang chủ</span>
+                </a>
 
-            <!-- Chat Room Button -->
-            <a href="{{ route('admin.chat') }}" target="_blank"
-                class="flex items-center gap-2 px-4 py-2.5 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition font-bold text-sm group">
-                <i class="fa-solid fa-comments text-blue-400 group-hover:text-white"></i>
-                <span>Phòng chat</span>
-            </a>
+                <!-- Chat Room Button -->
+                <a href="{{ route('admin.chat') }}" target="_blank"
+                    class="flex items-center gap-2 px-4 py-2.5 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition font-bold text-sm group">
+                    <i class="fa-solid fa-comments text-blue-400 group-hover:text-white"></i>
+                    <span>Phòng chat</span>
+                </a>
 
-            <!-- Notification Bell (Desktop) -->
-            @php
-                $desktopUnread = auth('admin')->user() ? auth('admin')->user()->unreadNotifications()->count() : 0;
-            @endphp
-            <button @click="notifyOpen = true"
-                class="relative p-2 text-gray-500 hover:text-blue-600 transition-colors">
-                <i class="fa-solid fa-bell text-xl"></i>
-                @if ($desktopUnread > 0)
-                    <span
-                        class="absolute top-1.5 right-1.5 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white shadow-sm">
-                        {{ $desktopUnread > 9 ? '9+' : $desktopUnread }}
-                    </span>
-                @endif
-            </button>
+                <!-- Notification Bell (Desktop) -->
+                @php
+                    $desktopUnread = auth('admin')->user() ? auth('admin')->user()->unreadNotifications()->count() : 0;
+                @endphp
+                <button @click="notifyOpen = true"
+                    class="relative p-2 text-gray-500 hover:text-blue-600 transition-colors">
+                    <i class="fa-solid fa-bell text-xl"></i>
+                    @if ($desktopUnread > 0)
+                        <span
+                            class="absolute top-1.5 right-1.5 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                            {{ $desktopUnread > 9 ? '9+' : $desktopUnread }}
+                        </span>
+                    @endif
+                </button>
             </div>
         </header>
 
