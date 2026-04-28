@@ -104,6 +104,15 @@
                         </a>
                     @endif
 
+                    <a href="{{ Auth::guard('teacher')->check() ? route('teacher.chat') : route('student.chat') }}"
+                        target="_blank"
+                        class="flex items-center gap-4 px-4 py-4 bg-white border border-gray-100 text-gray-700 font-bold rounded-2xl transition active:scale-95 hover:border-blue-200">
+                        <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <i class="fa-solid fa-comments"></i>
+                        </span>
+                        Tin nhắn
+                    </a>
+
                     <a href="{{ Auth::guard('teacher')->check() ? route('teacher.profile') : route('student.profile.edit') }}"
                         class="flex items-center gap-4 px-4 py-4 bg-white border border-gray-100 text-gray-700 font-bold rounded-2xl transition active:scale-95 hover:border-blue-200">
                         <span class="w-10 h-10 rounded-xl bg-gray-50 text-gray-500 flex items-center justify-center">
