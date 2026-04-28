@@ -18,7 +18,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-gray-100 h-screen overflow-hidden">
+<body class="bg-gray-100 h-[100dvh] overflow-hidden" style="height: 100dvh;">
 
     {{ $slot }}
 
