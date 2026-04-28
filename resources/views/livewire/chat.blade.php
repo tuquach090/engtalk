@@ -131,7 +131,7 @@
                     <p class="text-gray-500 mt-2">Chọn một giáo viên hoặc bạn học để bắt đầu trò chuyện.</p>
                 </div>
             @else
-                <div class="flex flex-col h-full">
+                <div class="flex flex-col flex-1 min-h-0 w-full h-full">
                     <!-- Header -->
                     <div
                         class="h-16 px-4 bg-white border-b border-gray-200 flex items-center justify-between shadow-sm z-10">
