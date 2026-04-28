@@ -33,7 +33,7 @@
             <div class="px-4 py-2">
                 <div class="relative">
                     <input type="text" wire:model.live.debounce.300ms="search" placeholder="Tìm kiếm người dùng..."
-                        class="w-full bg-gray-100 text-gray-700 border-none rounded-full pl-10 pr-4 py-2 focus:ring-2 focus:ring-indigo-500 text-sm">
+                        class="w-full bg-gray-100 text-gray-700 border-none rounded-full pl-10 pr-4 py-2 focus:ring-2 focus:ring-indigo-500 text-base md:text-sm">
                     <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -225,7 +225,7 @@
                                 class="flex-1 bg-gray-100 rounded-2xl flex items-center px-4 py-2 border border-transparent focus-within:border-indigo-500 focus-within:bg-white transition">
                                 <input type="text" wire:model="newMessage" placeholder="Nhập tin nhắn..."
                                     id="chatInput"
-                                    class="w-full bg-transparent border-none focus:ring-0 text-sm py-1 max-h-20 outline-none">
+                                    class="w-full bg-transparent border-none focus:ring-0 text-base md:text-sm py-1 max-h-20 outline-none">
                             </div>
 
                             <button type="submit"
