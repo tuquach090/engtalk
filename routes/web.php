@@ -62,6 +62,7 @@ require __DIR__ . '/auth.php';
 Route::get('auth/google', [GoogleLoginController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [GoogleLoginController::class, 'handleGoogleCallback']);
 
+Route::get('/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
 
 
 // Notification routes (chung cho Admin, Teacher, Student)
@@ -137,7 +138,6 @@ Route::middleware(['auth:web', 'verified'])->group(function () {
         Route::get('/', [PaymentController::class, 'index'])->name('payment.index');
         Route::match(['get', 'post'], 'callback', [PaymentController::class, 'callback'])->name('payment.callback'); // => Xử lý xác nhận thanh toán
         Route::get('result/{order_code}', [PaymentController::class, 'result'])->name('payment.result');
-        Route::get('/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
     });
 });
 
