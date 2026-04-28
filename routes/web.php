@@ -62,7 +62,7 @@ require __DIR__ . '/auth.php';
 Route::get('auth/google', [GoogleLoginController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [GoogleLoginController::class, 'handleGoogleCallback']);
 
-Route::get('/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
+Route::get('/payment/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
 
 
 // Notification routes (chung cho Admin, Teacher, Student)
