@@ -5,59 +5,7 @@
     $blog->meta_desc ??
     'Nền tảng học tiếng Anh giao tiếp, luyện thi TOEIC/IELTS tốt nhất hiện
     nay.')
-@section('styles')
-    <style type="text/tailwindcss">
-        @layer components {
 
-            /* Style cho tiêu đề H2 - Có gạch xanh */
-            .article-content h2 {
-                @apply text-2xl font-bold text-gray-800 mt-8 mb-4 pl-4 border-l-4 border-blue-600;
-            }
-
-            /* Style cho tiêu đề H3 */
-            .article-content h3 {
-                @apply text-xl font-bold text-gray-800 mt-6 mb-3 pl-3 border-l-4 border-blue-400;
-            }
-
-            /* Style cho đoạn văn */
-            .article-content p {
-                @apply text-gray-600 leading-relaxed mb-4 text-justify text-base;
-            }
-
-            /* Chữ cái đầu tiên to (Dropcap) */
-            .article-content>p:first-of-type::first-letter {
-                @apply text-blue-600 font-bold float-left mr-2 leading-none;
-                font-size: 3.5rem;
-                margin-top: -8px;
-            }
-
-            /* Style cho trích dẫn (Blockquote) */
-            .article-content blockquote {
-                @apply bg-blue-50 border-l-0 p-6 rounded-xl text-blue-800 italic relative my-6 text-center border border-blue-100;
-            }
-
-            /* Dấu ngoặc kép trang trí */
-            .article-content blockquote::before {
-                content: '"';
-                @apply text-4xl text-blue-200 absolute top-2 left-4 font-serif;
-            }
-
-            /* Style cho ảnh */
-            .article-content img {
-                @apply w-full h-auto rounded-xl shadow-sm my-6 object-cover;
-            }
-
-            /* Style cho danh sách */
-            .article-content ul {
-                @apply list-disc list-inside ml-4 mb-4 space-y-2 text-gray-700;
-            }
-
-            .toc-link.active {
-                @apply text-blue-700 font-bold bg-blue-50;
-            }
-        }
-    </style>
-@endsection
 
 @section('content')
     <main class="pt-6 md:pt-10 pb-20" x-data="{ showMobileToc: false }">
