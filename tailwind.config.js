@@ -9,6 +9,13 @@ export default {
         './resources/views/**/*.blade.php',
     ],
 
+    safelist: [
+        {
+            pattern: /^(bg|text|border|ring|shadow)-(amber|blue|emerald|red|slate|indigo|gray|purple|pink)-(50|100|200|300|400|500|600|700)$/,
+            variants: ['hover'],
+        },
+    ],
+
     theme: {
         extend: {
             fontFamily: {
