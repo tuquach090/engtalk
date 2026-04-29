@@ -42,9 +42,9 @@ class VideoRoomController extends Controller
             $end->addDay();
         }
 
-        // if (now()->lessThan($start->copy()->subMinutes(15))) {
-        //     abort(403, 'Chưa đến giờ vào phòng. Bạn chỉ có thể vào trước 15 phút.');
-        // }
+        if (now()->lessThan($start->copy()->subMinutes(15))) {
+            abort(403, 'Chưa đến giờ vào phòng. Bạn chỉ có thể vào trước 15 phút.');
+        }
         if (now()->greaterThan($end->copy()->addMinutes(30))) {
             abort(403, 'Lớp học đã kết thúc.');
         }
