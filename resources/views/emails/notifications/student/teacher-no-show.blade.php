@@ -29,7 +29,7 @@
 
     <div class="btn-container" style="text-align: center; margin-top: 30px;">
         <a href="{{ route('student.index') }}" class="btn"
-            style="background-color: #22c55e; box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.3); color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Đặt lịch mới ngay</a>
+            style="background-color: #22c55e; box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.3); color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">Xem lịch học của tôi</a>
     </div>
 
     <hr style="border: none; border-top: 1px solid #f0f0f0; margin: 30px 0;">

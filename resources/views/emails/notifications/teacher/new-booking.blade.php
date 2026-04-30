@@ -32,13 +32,8 @@
         viên:</p>
 
     <div class="btn-container">
-        @if ($booking->meeting_link)
-            <a href="{{ $booking->meeting_link }}" class="btn"
-                style="background-color: #10b981; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);">Vào lớp học ngay
-                (Zoom/Meet)</a>
-        @else
-            <a href="{{ route('teacher.index') }}" class="btn">Xem chi tiết trên hệ thống One2Eng</a>
-        @endif
+        <a href="{{ route('teacher.index') }}" class="btn"
+            style="background-color: #10b981; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);">Xem lịch dạy của tôi</a>
     </div>
 
     <hr style="border: none; border-top: 1px solid #f0f0f0; margin: 30px 0;">
