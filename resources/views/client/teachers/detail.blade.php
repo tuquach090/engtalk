@@ -36,6 +36,17 @@
                     </div>
                     <p class="text-lg text-gray-600 mb-6 font-medium">{{ $teacher->profile->desc }}</p>
 
+                    @php
+                        $studentCount = $teacher->students_count ?? 0;
+                        $formattedStudentCount = $studentCount >= 1000 
+                            ? number_format($studentCount / 1000, 1) . 'k+' 
+                            : $studentCount;
+                            
+                        $avgRating = $teacher->reviews_avg_rating;
+                        $formattedRating = $avgRating > 0 
+                            ? number_format($avgRating, 1) . ' ★' 
+                            : 'Chưa có đánh giá';
+                    @endphp
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                         <div>
                             <span
@@ -46,12 +57,12 @@
                         <div>
                             <span
                                 class="block text-gray-400 text-xs uppercase font-bold tracking-wider">{{ __('client.teacher_profile.students') }}</span>
-                            <span class="text-xl font-bold text-gray-900">1,200+</span>
+                            <span class="text-xl font-bold text-gray-900">{{ $formattedStudentCount }}</span>
                         </div>
                         <div>
                             <span
                                 class="block text-gray-400 text-xs uppercase font-bold tracking-wider">{{ __('client.teacher_profile.rating') }}</span>
-                            <span class="text-xl font-bold text-gray-900">4.9 ★</span>
+                            <span class="text-xl font-bold text-gray-900 {{ $avgRating > 0 ? '' : 'text-sm text-gray-500' }}">{{ $formattedRating }}</span>
                         </div>
                         <div>
                             <span

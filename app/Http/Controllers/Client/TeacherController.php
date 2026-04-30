@@ -68,6 +68,8 @@ class TeacherController extends Controller
     {
         $teacher =  Teacher::active()
             ->with('categories', 'profile')
+            ->withCount('students')
+            ->withAvg('reviews', 'rating')
             ->with(['reviews' => function ($query) {
                 $query->where('rating', 5)
                       ->whereNotNull('content')
