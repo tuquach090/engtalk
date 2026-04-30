@@ -84,6 +84,13 @@
                 </label>
             </div>
 
+            <div class="flex flex-col items-center justify-center">
+                {!! NoCaptcha::display() !!}
+                @error('g-recaptcha-response')
+                    <p class="text-red-500 text-xs mt-1 font-bold">{{ $message }}</p>
+                @enderror
+            </div>
+
             <button type="submit"
                 class="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 transition">
                 Đăng ký miễn phí

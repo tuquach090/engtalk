@@ -72,7 +72,7 @@
 
     @yield('link')
     @yield('styles')
-
+    {!! NoCaptcha::renderJs() !!}
 </head>
 
 <body x-data="appManager()" x-init="alertHeight = $refs.alertBanner ? $refs.alertBanner.offsetHeight : 0"

@@ -44,6 +44,10 @@ class RegisteredUserController extends Controller
                 Rule::unique('users')->whereNull('deleted_at'),
             ],
             'password' => ['required', 'confirmed', Password::defaults()],
+            'g-recaptcha-response' => ['required', 'captcha'],
+        ], [
+            'g-recaptcha-response.required' => 'Vui lòng xác nhận bạn không phải là robot.',
+            'g-recaptcha-response.captcha' => 'Xác nhận mã Captcha thất bại, vui lòng thử lại.',
         ]);
 
         // 2. Kiểm tra nếu có lỗi
